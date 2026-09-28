@@ -1,0 +1,1590 @@
+<MaterialEditor>
+  <Shader Name="AwesomeOutline" Source="Plugins/SkinTexMod/AlexaeAnime.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="RefMainTex" Type="Texture" />
+    <Property Name="Ramp" Type="Texture" />
+    <Property Name="OutlineColor" Type="Color" />
+    <Property Name="Outline" Type="Float" Range="0,0.1" />
+    <Property Name="ControlShade" Type="Float" />
+    <Property Name="ControlShade2" Type="Float" />
+  </Shader>
+  <Shader Name="AwesomeOutlineAlpha" Source="Plugins/SkinTexMod/AlexaeAnime.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="RefMainTex" Type="Texture" />
+    <Property Name="Ramp" Type="Texture" />
+    <Property Name="OutlineColor" Type="Color" />
+    <Property Name="Outline" Type="Float" Range="0,0.1" />
+    <Property Name="ControlShade" Type="Float" />
+    <Property Name="ControlShade2" Type="Float" />
+  </Shader>
+  <Shader Name="Custom/LightLine" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Custom/Silhouette" Source="abdata/mat_etc_15.unity3d;abdata/mat_cha_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Custom/SpriteDefaultZAlways" Source="abdata/studio/objcontroller.unity3d;abdata/studio/toolobject.unity3d;abdata/studio/object/driving rig.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_AlphaOut" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_Blit" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_BlitFlip" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_ClearAll" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_ColorOut" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_Fade" SourceKind="assets">
+  </Shader>
+  <Shader Name="Custom/SteamVR_HiddenArea" SourceKind="assets">
+  </Shader>
+  <Shader Name="Custom/SteamVR_Overlay" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Custom/SteamVR_SphericalProjection" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Phi0" Type="Float" />
+    <Property Name="Phi1" Type="Float" />
+    <Property Name="Theta0" Type="Float" />
+    <Property Name="Theta1" Type="Float" />
+    <Property Name="UScale" Type="Float" />
+    <Property Name="VScale" Type="Float" />
+  </Shader>
+  <Shader Name="Custom/TransparentZAlways" Source="abdata/studio/object/driving rig.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Effects/Distortion/ParticlesCutOut" Source="abdata/mat_etc_19.unity3d;abdata/studioneo/04.unity3d" SourceKind="bundle">
+    <Property Name="TintColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="CutOut" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="ColorStrength" Type="Float" />
+    <Property Name="BumpAmt" Type="Float" />
+    <Property Name="InvFade" Type="Float" Range="0,10" />
+  </Shader>
+  <Shader Name="FbxImporter/PBRUnconditional" Source="Plugins/fbximportershader.merged_into_dll" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="GUI/Text Shader" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="HSModern/Toon" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,2" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,2" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,2" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Emission" Type="Float" Range="0,1" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="ClipEnabled" Type="Float" />
+    <Property Name="SpecularToneDown" Type="Float" Range="0,1" />
+    <Property Name="SpecularAA" Type="Float" Range="0,4" />
+    <Property Name="ShadowColor" Type="Color" />
+    <Property Name="ShadowThreshold" Type="Float" Range="-1,1" />
+    <Property Name="RampSmooth" Type="Float" Range="0.001,0.5" />
+    <Property Name="RimColor" Type="Color" />
+    <Property Name="RimPower" Type="Float" Range="0.5,8" />
+    <Property Name="RimIntensity" Type="Float" Range="0,2" />
+    <Property Name="PastelDesaturate" Type="Float" Range="0,1" />
+    <Property Name="PastelLift" Type="Float" Range="0,1" />
+    <Property Name="OutlineWidth" Type="Float" Range="0,0.01" />
+    <Property Name="OutlineMaxDistance" Type="Float" Range="0.5,20" />
+    <Property Name="OutlineColor" Type="Color" />
+    <Property Name="Cull" Type="Float" />
+  </Shader>
+  <Shader Name="HSModern/Toon Alpha" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,2" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="ZWrite" Type="Float" />
+    <Property Name="ClipEnabled" Type="Float" />
+    <Property Name="SpecularToneDown" Type="Float" Range="0,1" />
+    <Property Name="SpecularAA" Type="Float" Range="0,4" />
+    <Property Name="ShadowColor" Type="Color" />
+    <Property Name="ShadowThreshold" Type="Float" Range="-1,1" />
+    <Property Name="RampSmooth" Type="Float" Range="0.001,0.5" />
+    <Property Name="RimColor" Type="Color" />
+    <Property Name="RimPower" Type="Float" Range="0.5,8" />
+    <Property Name="RimIntensity" Type="Float" Range="0,2" />
+    <Property Name="PastelDesaturate" Type="Float" Range="0,1" />
+    <Property Name="PastelLift" Type="Float" Range="0,1" />
+    <Property Name="OutlineWidth" Type="Float" Range="0,0.01" />
+    <Property Name="OutlineMaxDistance" Type="Float" Range="0.5,20" />
+    <Property Name="OutlineColor" Type="Color" />
+  </Shader>
+  <Shader Name="HSModern/Toon Standard" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="ClipEnabled" Type="Float" />
+    <Property Name="DebugAlphaVis" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="ShadowColor" Type="Color" />
+    <Property Name="ShadowThreshold" Type="Float" Range="-1,1" />
+    <Property Name="RampSmooth" Type="Float" Range="0.001,0.5" />
+    <Property Name="RimColor" Type="Color" />
+    <Property Name="RimPower" Type="Float" Range="0.5,8" />
+    <Property Name="RimIntensity" Type="Float" Range="0,2" />
+    <Property Name="PastelDesaturate" Type="Float" Range="0,1" />
+    <Property Name="PastelLift" Type="Float" Range="0,1" />
+    <Property Name="OutlineWidth" Type="Float" Range="0,0.01" />
+    <Property Name="OutlineMaxDistance" Type="Float" Range="0.5,20" />
+    <Property Name="OutlineColor" Type="Color" />
+  </Shader>
+  <Shader Name="HSModern/Toon ThreeMask" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,2" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,4" />
+    <Property Name="Emission" Type="Float" Range="0,1" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="ClipEnabled" Type="Float" />
+    <Property Name="SpecularToneDown" Type="Float" Range="0,1" />
+    <Property Name="SpecularAA" Type="Float" Range="0,4" />
+    <Property Name="ShadowColor" Type="Color" />
+    <Property Name="ShadowThreshold" Type="Float" Range="-1,1" />
+    <Property Name="RampSmooth" Type="Float" Range="0.001,0.5" />
+    <Property Name="RimColor" Type="Color" />
+    <Property Name="RimPower" Type="Float" Range="0.5,8" />
+    <Property Name="RimIntensity" Type="Float" Range="0,2" />
+    <Property Name="PastelDesaturate" Type="Float" Range="0,1" />
+    <Property Name="PastelLift" Type="Float" Range="0,1" />
+    <Property Name="OutlineWidth" Type="Float" Range="0,0.01" />
+    <Property Name="OutlineMaxDistance" Type="Float" Range="0.5,20" />
+    <Property Name="OutlineColor" Type="Color" />
+  </Shader>
+  <Shader Name="HSModern/Toon TwoLayers" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,2" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="NormalStrength2" Type="Float" Range="0,2" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,2" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,4" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailMask2" Type="Texture" />
+    <Property Name="Emission" Type="Float" Range="0,1" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="ClipEnabled" Type="Float" />
+    <Property Name="SpecularToneDown" Type="Float" Range="0,1" />
+    <Property Name="SpecularAA" Type="Float" Range="0,4" />
+    <Property Name="ShadowColor" Type="Color" />
+    <Property Name="ShadowThreshold" Type="Float" Range="-1,1" />
+    <Property Name="RampSmooth" Type="Float" Range="0.001,0.5" />
+    <Property Name="RimColor" Type="Color" />
+    <Property Name="RimPower" Type="Float" Range="0.5,8" />
+    <Property Name="RimIntensity" Type="Float" Range="0,2" />
+    <Property Name="PastelDesaturate" Type="Float" Range="0,1" />
+    <Property Name="PastelLift" Type="Float" Range="0,1" />
+    <Property Name="OutlineWidth" Type="Float" Range="0,0.01" />
+    <Property Name="OutlineMaxDistance" Type="Float" Range="0.5,20" />
+    <Property Name="OutlineColor" Type="Color" />
+  </Shader>
+  <Shader Name="HSStandard">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="TransmissionScale" Type="Float" Range="0.005,0.08" />
+    <Property Name="Transmission" Type="Texture" />
+    <Property Name="AmbientOcclusionScale" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="HSStandard (Single Sided)" Source="abdata/studioneo/Joan6694/gi_blockers.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="TransmissionScale" Type="Float" Range="0.005,0.08" />
+    <Property Name="Transmission" Type="Texture" />
+    <Property Name="AmbientOcclusionScale" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="HSStandard (Two Colors)">
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="TransmissionScale" Type="Float" Range="0.005,0.08" />
+    <Property Name="Transmission" Type="Texture" />
+    <Property Name="AmbientOcclusionScale" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailAlbedoMap_3" Type="Texture" />
+    <Property Name="DetailNormalMapScale_3" Type="Float" />
+    <Property Name="DetailNormalMap_3" Type="Texture" />
+    <Property Name="DetailAlbedoMap_4" Type="Texture" />
+    <Property Name="DetailNormalMapScale_4" Type="Float" />
+    <Property Name="DetailNormalMap_4" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/Blend" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="ColorBuffer" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/BlendOneOne" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/BlitCopy" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/BrightPassFilterForBloom" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Camera-DepthNormalTexture" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" />
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Hidden/ChromaticAberration" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/ColorCorrectionCurves" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="RgbTex" Type="Texture" />
+    <Property Name="ZCurve" Type="Texture" />
+    <Property Name="RgbDepthTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/ColorCorrectionCurvesSimple" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="RgbTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/ColorCorrectionSelective" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/CrossFadeShader" Source="abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="FadeTex" Type="Texture" />
+    <Property Name="Alpha" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Hidden/CubeBlend" SourceKind="assets">
+    <Property Name="value" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Hidden/CubeBlur" SourceKind="assets">
+    <Property Name="Texel" Type="Float" />
+    <Property Name="Level" Type="Float" />
+    <Property Name="Scale" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/CubeCopy" SourceKind="assets">
+    <Property Name="Level" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/DLAA" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/DepthOfField/BokehSplatting" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BlurredColor" Type="Texture" />
+    <Property Name="FgCocMask" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/DepthOfField/DepthOfField" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SecondTex" Type="Texture" />
+    <Property Name="ThirdTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/DepthOfField/MedianFilter" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Dof/DX11Dof" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BlurredColor" Type="Texture" />
+    <Property Name="FgCocMask" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Dof/DepthOfFieldHdr" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="FgOverlap" Type="Texture" />
+    <Property Name="LowRez" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/FXAA II" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/FXAA III (Console)" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="EdgeThresholdMin" Type="Float" />
+    <Property Name="EdgeThreshold" Type="Float" />
+    <Property Name="EdgeSharpness" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/FXAA Preset 2" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/FXAA Preset 3" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Fast Approximate Anti-aliasing" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/FrameDebuggerRenderTargetDisplay" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/GlobalFog" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Image Effects/Cinematic/AmbientOcclusion" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="OcclusionTexture" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Image Effects/Cinematic/Bloom" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BaseTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Internal-Colored" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+    <Property Name="ZTest" Type="Float" />
+    <Property Name="Cull" Type="Float" />
+    <Property Name="ZBias" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/Internal-CombineDepthNormals" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-DeferredReflections" SourceKind="assets">
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/Internal-DeferredShading" SourceKind="assets">
+    <Property Name="LightTextureB0" Type="Texture" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+  </Shader>
+  <Shader Name="Hidden/Internal-Flare" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-GUITexture" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-GUITextureBlit" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-GUITextureClip" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-GUITextureClipText" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Internal-Halo" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-PrePassCollectShadows" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/Internal-PrePassLighting" SourceKind="assets">
+    <Property Name="LightTextureB0" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/InternalClear" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/InternalErrorShader" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/InternalSplashShadowBlur" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/InternalSplashShadowCaster" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/InternalSplashShadowReceiver" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/InternalSplashShadowReceiverSimple" SourceKind="assets">
+  </Shader>
+  <Shader Name="Hidden/LensAberrations" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/LensFlareCreate" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/MultipassHollywoodFlares" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="NonBlurredTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/NFAA" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="BlurTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SSAA" Source="abdata/adv/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SSAO Pro V2" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/ScreenSpaceReflection" Source="abdata/plastic/CinematicEffects.unity3d;abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SeparableBlur" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SeparableBlurPlus" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SimpleClear" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/Subpixel Morphological Anti-aliasing" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SuimonoDistanceBlur" Source="abdata/studioneo/Joan6694/suimono_water.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Bloom" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/SunShaftsComposite" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="ColorBuffer" Type="Texture" />
+    <Property Name="Skybox" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/TonemappingColorGrading" Source="abdata/plastic/Tonemapping.unity3d;abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Hidden/TonemappingColorGradingHistogram" Source="abdata/plastic/CinematicEffects.unity3d" SourceKind="bundle">
+  </Shader>
+  <Shader Name="Hidden/Vignetting" Source="abdata/adv/00.unity3d;abdata/map/20.unity3d;abdata/map/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="VignetteTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Legacy Shaders/Diffuse" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Legacy Shaders/Self-Illumin/Diffuse" Source="abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Illum" Type="Texture" />
+    <Property Name="Emission" Type="Float" />
+  </Shader>
+  <Shader Name="Legacy Shaders/Self-Illumin/VertexLit" Source="abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="Shininess" Type="Float" Range="0.1,1" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Illum" Type="Texture" />
+    <Property Name="Emission" Type="Float" />
+  </Shader>
+  <Shader Name="Legacy Shaders/Transparent/Cutout/VertexLit" Source="Plugins/hstoonshaders" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="Emission" Type="Color" />
+    <Property Name="Shininess" Type="Float" Range="0.1,1" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Legacy Shaders/Transparent/VertexLit" Source="abdata/studio/object/driving rig.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="Emission" Type="Color" />
+    <Property Name="Shininess" Type="Float" Range="0.1,1" />
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Legacy Shaders/VertexLit" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="Emission" Type="Color" />
+    <Property Name="Shininess" Type="Float" Range="0.01,1" />
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Mobile/Particles/Additive" Source="abdata/mat_etc_15.unity3d;abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Mobile/Particles/Alpha Blended" Source="abdata/mat_etc_00.unity3d;abdata/studioneo/00.unity3d;abdata/studio/itemobj/honey/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Oculus/Unlit Transparent Color" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Particles/Additive" Source="abdata/mat_etc_15.unity3d;abdata/mat_etc_00.unity3d;abdata/mat_cha_00.unity3d;abdata/scene/help.unity3d;abdata/scene/mapselect.unity3d" SourceKind="bundle">
+    <Property Name="TintColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="InvFade" Type="Float" Range="0.01,3" />
+  </Shader>
+  <Shader Name="Particles/Additive (Soft)" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="InvFade" Type="Float" Range="0.01,3" />
+  </Shader>
+  <Shader Name="Particles/Additive(Mask)" SourceKind="assets">
+    <Property Name="TintColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="InvFade" Type="Float" Range="0.01,3" />
+    <Property Name="StencilComp" Type="Float" />
+    <Property Name="Stencil" Type="Float" />
+    <Property Name="StencilOp" Type="Float" />
+    <Property Name="StencilWriteMask" Type="Float" />
+    <Property Name="StencilReadMask" Type="Float" />
+    <Property Name="ColorMask" Type="Float" />
+  </Shader>
+  <Shader Name="Particles/Alpha Blended" Source="abdata/mat_cha_00.unity3d;abdata/studioneo/00.unity3d;abdata/studio/itemobj/honey/00.unity3d" SourceKind="bundle">
+    <Property Name="TintColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="InvFade" Type="Float" Range="0.01,3" />
+  </Shader>
+  <Shader Name="Particles/Alpha Blended Premultiply" Source="abdata/map/00.unity3d;abdata/studioneo/00.unity3d;abdata/studio/itemobj/honey/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="InvFade" Type="Float" Range="0.01,3" />
+  </Shader>
+  <Shader Name="Particles/VertexLit Blended" Source="abdata/mat_etc_19.unity3d;abdata/map/19.unity3d" SourceKind="bundle">
+    <Property Name="EmisColor" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Projector/Add" Source="abdata/studioneo/Joan6694/projector.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="ShadowTex" Type="Texture" />
+    <Property Name="Clamp" Type="Float" />
+  </Shader>
+  <Shader Name="Projector/AlphaBlend" Source="abdata/studioneo/Joan6694/projector.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="ShadowTex" Type="Texture" />
+    <Property Name="Clamp" Type="Float" />
+  </Shader>
+  <Shader Name="Projector/MultiplyBlend" Source="abdata/studioneo/Joan6694/projector.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="ShadowTex" Type="Texture" />
+    <Property Name="Clamp" Type="Float" />
+  </Shader>
+  <Shader Name="Projector/Subtract" Source="abdata/studioneo/Joan6694/projector.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="ShadowTex" Type="Texture" />
+    <Property Name="Clamp" Type="Float" />
+  </Shader>
+  <Shader Name="SEGI/GIBlocker" Source="abdata/studioneo/Joan6694/gi_blockers.unity3d" SourceKind="bundle">
+    <Property Name="BlockerValue" Type="Float" Range="0,20" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp" Source="abdata/mat_cha_19.unity3d;abdata/mat_cha_10.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_17.unity3d;abdata/mat_cha_01.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="HairEffect" Type="Float" />
+    <Property Name="skin_effect" Type="Float" />
+    <Property Name="rimlight" Type="Float" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_2layer" Source="abdata/mat_cha_07.unity3d;abdata/mat_cha_12.unity3d;abdata/mat_cha_18.unity3d;abdata/mat_cha_11.unity3d;abdata/mat_cha_09.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="HairEffect" Type="Float" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="DetailMask2" Type="Float" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_2layer_alpha_culloff" Source="abdata/mat_cha_06.unity3d;abdata/mat_cha_04.unity3d;abdata/mat_cha_05.unity3d;abdata/mat_cha_15.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="DetailMask2" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_2layer_culloff" Source="abdata/mat_cha_10.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_11.unity3d;abdata/mat_cha_09.unity3d;abdata/mat_cha_06.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="HairEffect" Type="Float" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="DetailMask2" Type="Float" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_2layer_cutout" Source="abdata/mat_cha_11.unity3d;abdata/mat_cha_22.unity3d;abdata/mat_cha_23.unity3d;abdata/mat_cha_08.unity3d;abdata/mat_cha_15.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="DetailMask2" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_2layer_cutout_culloff" Source="abdata/mat_cha_11.unity3d;abdata/mat_cha_08.unity3d;abdata/mat_cha_15.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="OverTex" Type="Texture" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="DetailMask2" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_3mask" Source="abdata/mat_cha_17.unity3d;abdata/mat_cha_18.unity3d;abdata/mat_cha_16.unity3d;abdata/mat_cha_22.unity3d;abdata/mat_cha_23.unity3d" SourceKind="bundle">
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="Color_4" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="SpecColor_4" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale_2" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_2" Type="Texture" />
+    <Property Name="DetailNormalMapScale_3" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_3" Type="Texture" />
+    <Property Name="DetailNormalMapScale_4" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_4" Type="Texture" />
+    <Property Name="ColorReverse" Type="Float" Range="0,1" />
+    <Property Name="SpecReverse" Type="Float" Range="0,1" />
+    <Property Name="SmoothTuning" Type="Float" Range="0,1" />
+    <Property Name="TuningColor21or3" Type="Float" />
+    <Property Name="TuningSpec21or3" Type="Float" />
+    <Property Name="TuningSmooth21or3" Type="Float" />
+    <Property Name="GlossUseAlpha" Type="Float" />
+    <Property Name="NspecR" Type="Float" />
+    <Property Name="NColorR" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_3mask_alpha" Source="abdata/mat_cha_16.unity3d;abdata/mat_cha_22.unity3d;abdata/mat_cha_23.unity3d;abdata/mat_cha_24.unity3d;abdata/mat_cha_20.unity3d" SourceKind="bundle">
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="Color_4" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="SpecColor_4" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale_2" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_2" Type="Texture" />
+    <Property Name="DetailNormalMapScale_3" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_3" Type="Texture" />
+    <Property Name="DetailNormalMapScale_4" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_4" Type="Texture" />
+    <Property Name="ColorReverse" Type="Float" Range="0,1" />
+    <Property Name="SpecReverse" Type="Float" Range="0,1" />
+    <Property Name="SmoothTuning" Type="Float" Range="0,1" />
+    <Property Name="TuningColor21or3" Type="Float" />
+    <Property Name="TuningSpec21or3" Type="Float" />
+    <Property Name="TuningSmooth21or3" Type="Float" />
+    <Property Name="GlossUseAlpha" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_3mask_uv" Source="abdata/mat_cha_15.unity3d;abdata/studioneo/02.unity3d;abdata/studioneo/00.unity3d" SourceKind="bundle">
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="Color_4" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="EffectMap" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="SpecColor_4" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Occlusion" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale_3" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap_3" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="RimPower" Type="Float" Range="0,1" />
+    <Property Name="Refraction" Type="Float" Range="0,9" />
+    <Property Name="EffectContrast" Type="Float" Range="0,9" />
+    <Property Name="Effect2Power" Type="Float" Range="0,9" />
+    <Property Name="GlossUseAlpha" Type="Float" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_alpha" Source="abdata/mat_cha_12.unity3d;abdata/mat_cha_23.unity3d;abdata/mat_cha_24.unity3d;abdata/mat_cha_06.unity3d;abdata/mat_cha_20.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,4" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="HairEffect" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_alpha_culloff" Source="abdata/mat_cha_10.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_01.unity3d;abdata/mat_cha_06.unity3d;abdata/mat_cha_04.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,4" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="HairEffect" Type="Float" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_culloff" Source="abdata/mat_cha_10.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_12.unity3d;abdata/mat_cha_11.unity3d;abdata/mat_cha_09.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="BlendNormalMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="HairEffect" Type="Float" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_texture_alpha" Source="abdata/mat_cha_00.unity3d;abdata/chara/cm_m_eye_15.unity3d;abdata/chara/cf_m_eye_15.unity3d;abdata/chara/cf_m_eyebrow_15.unity3d;abdata/chara/cf_m_eyehi_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_texture_alpha_culloff" Source="abdata/chara/cf_m_eyelashes_00.unity3d;abdata/chara/cf_m_eyelashes_15.unity3d;abdata/chara/cm_m_eyebrow_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/PBRsp_texture_alpha_glass" Source="abdata/chara/cf_m_eyehi_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/cf_Create_BodySkin" Source="abdata/chara/cf_m_base.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color2" Type="Color" />
+    <Property Name="Texture2" Type="Texture" />
+    <Property Name="Color3" Type="Color" />
+    <Property Name="Texture3" Type="Texture" />
+  </Shader>
+  <Shader Name="Shader Forge/cf_Create_FaceSkin" Source="abdata/chara/cf_m_base.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color3" Type="Color" />
+    <Property Name="Texture3" Type="Texture" />
+    <Property Name="Color4" Type="Color" />
+    <Property Name="Texture4" Type="Texture" />
+    <Property Name="Color5" Type="Color" />
+    <Property Name="Texture5" Type="Texture" />
+    <Property Name="Color6" Type="Color" />
+    <Property Name="Texture6" Type="Texture" />
+    <Property Name="Color7" Type="Color" />
+    <Property Name="Texture7" Type="Texture" />
+  </Shader>
+  <Shader Name="Shader Forge/cm_Create_BodySkin" Source="abdata/chara/cm_m_base.unity3d;abdata/chara/_native_backup_before_playclub_uncensor/cm_m_base.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color3" Type="Color" />
+    <Property Name="Texture3" Type="Texture" />
+  </Shader>
+  <Shader Name="Shader Forge/cm_Create_FaceSkin" Source="abdata/chara/cm_m_base.unity3d;abdata/chara/_native_backup_before_playclub_uncensor/cm_m_base.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color3" Type="Color" />
+    <Property Name="Texture3" Type="Texture" />
+  </Shader>
+  <Shader Name="Shader Forge/liquid" Source="abdata/mat_cha_19.unity3d;abdata/mat_cha_03.unity3d;abdata/mat_cha_17.unity3d;abdata/mat_cha_18.unity3d;abdata/mat_cha_16.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="Smoothness" Type="Float" Range="0,1" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Shader Forge/sp_ParticleAdd" Source="abdata/mat_cha_15.unity3d;abdata/studioneo/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="Colormask" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+  </Shader>
+  <Shader Name="Skybox/6 Sided" Source="abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="Tint" Type="Color" />
+    <Property Name="Exposure" Type="Float" Range="0,8" />
+    <Property Name="Rotation" Type="Float" Range="0,360" />
+    <Property Name="FrontTex" Type="Texture" />
+    <Property Name="BackTex" Type="Texture" />
+    <Property Name="LeftTex" Type="Texture" />
+    <Property Name="RightTex" Type="Texture" />
+    <Property Name="UpTex" Type="Texture" />
+    <Property Name="DownTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Skybox/Cubemap" Source="abdata/mat_etc_04.unity3d" SourceKind="bundle">
+    <Property Name="Tint" Type="Color" />
+    <Property Name="Exposure" Type="Float" Range="0,8" />
+    <Property Name="Rotation" Type="Float" Range="0,360" />
+  </Shader>
+  <Shader Name="Skybox/Procedural" Source="abdata/plastic/ProceduralSkybox.unity3d;abdata/studioneo/Joan6694/suimono_water.unity3d" SourceKind="bundle">
+    <Property Name="SunDisk" Type="Float" />
+    <Property Name="SunSize" Type="Float" Range="0,1" />
+    <Property Name="AtmosphereThickness" Type="Float" Range="0,5" />
+    <Property Name="SkyTint" Type="Color" />
+    <Property Name="GroundColor" Type="Color" />
+    <Property Name="Exposure" Type="Float" Range="0,8" />
+  </Shader>
+  <Shader Name="Sprites/Default" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Standard" Source="abdata/mat_etc_05.unity3d;abdata/mat_cha_03.unity3d;abdata/mat_cha_17.unity3d;abdata/mat_cha_01.unity3d;abdata/mat_cha_12.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Standard (Specular setup)" Source="abdata/mat_etc_00.unity3d;abdata/mat_cha_00.unity3d;abdata/chara/cf_top_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Standard (Specular setup)_culloff" Source="abdata/mat_etc_00.unity3d;abdata/mat_cha_00.unity3d;abdata/studioneo/00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Standard_Z" Source="abdata/mat_cha_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Standard_culloff" Source="abdata/mat_cha_02.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_03.unity3d;abdata/mat_cha_01.unity3d;abdata/mat_etc_04.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="Standard_culloff_Z" Source="abdata/mat_cha_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="Metallic" Type="Float" Range="0,1" />
+    <Property Name="MetallicGlossMap" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0.005,0.08" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+  </Shader>
+  <Shader Name="StudioNEO/SelectAlpha" SourceKind="assets">
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Suimono2/surface" Source="abdata/studioneo/Joan6694/suimono_water.unity3d" SourceKind="bundle">
+    <Property Name="shallowColor" Type="Color" />
+    <Property Name="depthColor" Type="Color" />
+    <Property Name="BlendColor" Type="Color" />
+    <Property Name="OverlayColor" Type="Color" />
+    <Property Name="ReflectionColor" Type="Color" />
+    <Property Name="SpecularColor" Type="Color" />
+    <Property Name="SSSColor" Type="Color" />
+    <Property Name="FoamColor" Type="Color" />
+    <Property Name="CausticsColor" Type="Color" />
+    <Property Name="UnderwaterColor" Type="Color" />
+    <Property Name="NormalTexS" Type="Texture" />
+    <Property Name="NormalTexD" Type="Texture" />
+    <Property Name="NormalTexR" Type="Texture" />
+    <Property Name="ReflectionTex" Type="Texture" />
+    <Property Name="FoamTex" Type="Texture" />
+    <Property Name="MaskTex" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,1" />
+    <Property Name="RefractStrength" Type="Float" Range="0,1" />
+    <Property Name="EdgeFade" Type="Float" Range="0.01,500" />
+    <Property Name="EdgeFoamFade" Type="Float" Range="5,500" />
+    <Property Name="foamScale" Type="Float" Range="5,500" />
+    <Property Name="ShallowFoamAmt" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamAmt" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamHeight" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamSpread" Type="Float" Range="5,500" />
+    <Property Name="DepthFade" Type="Float" Range="0.01,5" />
+    <Property Name="ShallowFade" Type="Float" Range="0.01,5" />
+    <Property Name="RefractFade" Type="Float" Range="0.01,500" />
+    <Property Name="CausticsFade" Type="Float" Range="0.01,500" />
+    <Property Name="WaveTex" Type="Texture" />
+    <Property Name="shorelineScale" Type="Float" />
+    <Property Name="shorelineFrequency" Type="Float" />
+    <Property Name="shorelineSpeed" Type="Float" />
+    <Property Name="shorelineHeight" Type="Float" />
+    <Property Name="Tess" Type="Float" />
+    <Property Name="minDist" Type="Float" Range="-180,0" />
+    <Property Name="maxDist" Type="Float" Range="20,500" />
+    <Property Name="suimono_uvx" Type="Float" />
+    <Property Name="suimono_uvy" Type="Float" />
+  </Shader>
+  <Shader Name="Suimono2/surface_scale" Source="abdata/studioneo/Joan6694/suimono_water.unity3d" SourceKind="bundle">
+    <Property Name="shallowColor" Type="Color" />
+    <Property Name="depthColor" Type="Color" />
+    <Property Name="BlendColor" Type="Color" />
+    <Property Name="OverlayColor" Type="Color" />
+    <Property Name="ReflectionColor" Type="Color" />
+    <Property Name="SpecularColor" Type="Color" />
+    <Property Name="SSSColor" Type="Color" />
+    <Property Name="FoamColor" Type="Color" />
+    <Property Name="CausticsColor" Type="Color" />
+    <Property Name="UnderwaterColor" Type="Color" />
+    <Property Name="NormalTexS" Type="Texture" />
+    <Property Name="NormalTexD" Type="Texture" />
+    <Property Name="NormalTexR" Type="Texture" />
+    <Property Name="ReflectionTex" Type="Texture" />
+    <Property Name="FoamTex" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,1" />
+    <Property Name="RefractStrength" Type="Float" Range="0,1" />
+    <Property Name="EdgeFade" Type="Float" Range="0.01,500" />
+    <Property Name="EdgeFoamFade" Type="Float" Range="5,500" />
+    <Property Name="foamScale" Type="Float" Range="5,500" />
+    <Property Name="ShallowFoamAmt" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamAmt" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamHeight" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamSpread" Type="Float" Range="5,500" />
+    <Property Name="DepthFade" Type="Float" Range="0.01,5" />
+    <Property Name="ShallowFade" Type="Float" Range="0.01,5" />
+    <Property Name="RefractFade" Type="Float" Range="0.01,500" />
+    <Property Name="CausticsFade" Type="Float" Range="0.01,500" />
+    <Property Name="WaveTex" Type="Texture" />
+    <Property Name="shorelineScale" Type="Float" />
+    <Property Name="shorelineFrequency" Type="Float" />
+    <Property Name="shorelineSpeed" Type="Float" />
+    <Property Name="shorelineHeight" Type="Float" />
+    <Property Name="Tess" Type="Float" />
+    <Property Name="minDist" Type="Float" Range="-180,0" />
+    <Property Name="maxDist" Type="Float" Range="20,500" />
+    <Property Name="suimono_uvx" Type="Float" />
+    <Property Name="suimono_uvy" Type="Float" />
+  </Shader>
+  <Shader Name="Suimono2/surface_under" Source="abdata/studioneo/Joan6694/suimono_water.unity3d" SourceKind="bundle">
+    <Property Name="TintColor1" Type="Color" />
+    <Property Name="TintColor2" Type="Color" />
+    <Property Name="BlendColor" Type="Color" />
+    <Property Name="OverlayColor" Type="Color" />
+    <Property Name="ReflectionColor" Type="Color" />
+    <Property Name="SSSColor" Type="Color" />
+    <Property Name="FoamColor" Type="Color" />
+    <Property Name="CausticsColor" Type="Color" />
+    <Property Name="UnderwaterColor" Type="Color" />
+    <Property Name="NormalTexS" Type="Texture" />
+    <Property Name="NormalTexD" Type="Texture" />
+    <Property Name="NormalTexR" Type="Texture" />
+    <Property Name="ReflectionTex" Type="Texture" />
+    <Property Name="FoamTex" Type="Texture" />
+    <Property Name="MaskTex" Type="Texture" />
+    <Property Name="NormalStrength" Type="Float" Range="0,1" />
+    <Property Name="RefractStrength" Type="Float" Range="0,1" />
+    <Property Name="EdgeFade" Type="Float" Range="0.01,500" />
+    <Property Name="EdgeFoamFade" Type="Float" Range="5,500" />
+    <Property Name="HeightFoamFade" Type="Float" Range="5,500" />
+    <Property Name="DepthFade" Type="Float" Range="0.01,5" />
+    <Property Name="RefractFade" Type="Float" Range="0.01,500" />
+    <Property Name="CausticsFade" Type="Float" Range="0.01,500" />
+    <Property Name="WaveTex" Type="Texture" />
+    <Property Name="shorelineScale" Type="Float" />
+    <Property Name="shorelineFrequency" Type="Float" />
+    <Property Name="shorelineSpeed" Type="Float" />
+    <Property Name="shorelineHeight" Type="Float" />
+    <Property Name="Tess" Type="Float" />
+    <Property Name="minDist" Type="Float" Range="-180,0" />
+    <Property Name="maxDist" Type="Float" Range="20,500" />
+    <Property Name="suimono_uvx" Type="Float" />
+    <Property Name="suimono_uvy" Type="Float" />
+  </Shader>
+  <Shader Name="UBER - Specular Setup/Refraction/Core" Source="abdata/mat_etc_00.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+    <Property Name="Color2" Type="Color" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="MainTex2" Type="Texture" />
+    <Property Name="Cutoff" Type="Float" Range="0,1" />
+    <Property Name="CutoffEdgeGlow" Type="Color" />
+    <Property Name="Glossiness" Type="Float" Range="0,1" />
+    <Property Name="Glossiness2" Type="Float" Range="0,1" />
+    <Property Name="SpecColor" Type="Color" />
+    <Property Name="SpecColor2" Type="Color" />
+    <Property Name="SpecGlossMap" Type="Texture" />
+    <Property Name="SpecGlossMap2" Type="Texture" />
+    <Property Name="BumpScale" Type="Float" />
+    <Property Name="BumpScale2" Type="Float" />
+    <Property Name="BumpMap" Type="Texture" />
+    <Property Name="BumpMap2" Type="Texture" />
+    <Property Name="Parallax" Type="Float" Range="0,0.2" />
+    <Property Name="Parallax2" Type="Float" Range="0,0.2" />
+    <Property Name="ParallaxMap" Type="Texture" />
+    <Property Name="ParallaxMap2" Type="Texture" />
+    <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionStrength2" Type="Float" Range="0,1" />
+    <Property Name="SecOcclusionStrength" Type="Float" Range="0,1" />
+    <Property Name="OcclusionMap" Type="Texture" />
+    <Property Name="EmissionColor" Type="Color" />
+    <Property Name="EmissionMap" Type="Texture" />
+    <Property Name="DetailMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap" Type="Texture" />
+    <Property Name="DetailNormalMapScale" Type="Float" />
+    <Property Name="DetailNormalMap" Type="Texture" />
+    <Property Name="UVSec" Type="Float" />
+    <Property Name="UVSecOcclusion" Type="Float" />
+    <Property Name="UVSecOcclusionLightmapPacked" Type="Float" />
+    <Property Name="Mode" Type="Float" />
+    <Property Name="SrcBlend" Type="Float" />
+    <Property Name="DstBlend" Type="Float" />
+    <Property Name="ZWrite" Type="Float" />
+    <Property Name="DiffuseScatter" Type="Float" />
+    <Property Name="DiffuseScatteringColor" Type="Color" />
+    <Property Name="DiffuseScatteringColor2" Type="Color" />
+    <Property Name="DiffuseScatteringExponent" Type="Float" Range="2,20" />
+    <Property Name="DiffuseScatteringOffset" Type="Float" Range="-0.5,0.5" />
+    <Property Name="GlossMin" Type="Float" Range="0,1" />
+    <Property Name="GlossMax" Type="Float" Range="0,1" />
+    <Property Name="BendNormalsFreq" Type="Float" />
+    <Property Name="BendNormalsStrength" Type="Float" Range="0,0.2" />
+    <Property Name="DetailUVMult" Type="Float" />
+    <Property Name="DetailNormalLerp" Type="Float" Range="0,1" />
+    <Property Name="DetailColor" Type="Color" />
+    <Property Name="DetailEmissiveness" Type="Float" Range="0,1" />
+    <Property Name="SpecularRGBGlossADetail" Type="Texture" />
+    <Property Name="DetailSpecLerp" Type="Float" Range="0,1" />
+    <Property Name="DetailSpecGloss" Type="Color" />
+    <Property Name="MetallicGlossMapDetail" Type="Texture" />
+    <Property Name="DetailMetalness" Type="Float" Range="0,1" />
+    <Property Name="DetailGloss" Type="Float" Range="0,1" />
+    <Property Name="PanEmissionMask" Type="Float" />
+    <Property Name="PanUSpeed" Type="Float" />
+    <Property Name="PanVSpeed" Type="Float" />
+    <Property Name="PulsateEmission" Type="Float" />
+    <Property Name="EmissionPulsateSpeed" Type="Float" />
+    <Property Name="MinPulseBrightness" Type="Float" Range="0,1" />
+    <Property Name="Translucency" Type="Float" />
+    <Property Name="TranslucencyShown" Type="Float" />
+    <Property Name="TranslucencyColor" Type="Color" />
+    <Property Name="TranslucencyColor2" Type="Color" />
+    <Property Name="TranslucencyStrength" Type="Float" />
+    <Property Name="TranslucencyPointLightDirectionality" Type="Float" Range="0,1" />
+    <Property Name="TranslucencyConstant" Type="Float" Range="0,0.5" />
+    <Property Name="TranslucencyNormalOffset" Type="Float" Range="0,0.3" />
+    <Property Name="TranslucencyExponent" Type="Float" Range="2,100" />
+    <Property Name="TranslucencyOcclusion" Type="Float" Range="0,1" />
+    <Property Name="TranslucencySuppressRealtimeShadows" Type="Float" Range="0,20" />
+    <Property Name="TranslucencyNDotL" Type="Float" Range="0,1" />
+    <Property Name="TranslucencyDeferredLightIndex" Type="Float" />
+    <Property Name="POM" Type="Float" />
+    <Property Name="POMShown" Type="Float" />
+    <Property Name="DepthWrite" Type="Float" />
+    <Property Name="Depth" Type="Float" Range="0.001,2" />
+    <Property Name="DistSteps" Type="Float" />
+    <Property Name="ReliefMIPbias" Type="Float" Range="0,2" />
+    <Property Name="ObjectNormalsTex" Type="Texture" />
+    <Property Name="ObjectTangentsTex" Type="Texture" />
+    <Property Name="POM_BottomCut" Type="Float" Range="0,1" />
+    <Property Name="POM_MeshIsVolume" Type="Float" />
+    <Property Name="POM_ExtrudeVolume" Type="Float" />
+    <Property Name="POMPrecomputedFlag" Type="Float" />
+    <Property Name="POMCurvatureType" Type="Float" />
+    <Property Name="DepthReductionDistance" Type="Float" Range="1,100" />
+    <Property Name="CurvatureCustomU" Type="Float" />
+    <Property Name="CurvatureCustomV" Type="Float" />
+    <Property Name="CurvatureMultU" Type="Float" />
+    <Property Name="CurvatureMultV" Type="Float" />
+    <Property Name="Tan2ObjCustomU" Type="Float" />
+    <Property Name="Tan2ObjCustomV" Type="Float" />
+    <Property Name="Tan2ObjMultU" Type="Float" />
+    <Property Name="Tan2ObjMultV" Type="Float" />
+    <Property Name="UV_Clip" Type="Float" />
+    <Property Name="POMShadows" Type="Float" />
+    <Property Name="ShadowStrength" Type="Float" Range="0,1" />
+    <Property Name="DistStepsShadows" Type="Float" />
+    <Property Name="ShadowMIPbias" Type="Float" Range="0,2" />
+    <Property Name="Softness" Type="Float" Range="6,0" />
+    <Property Name="SoftnessFade" Type="Float" Range="0.2,1.5" />
+    <Property Name="Refraction" Type="Float" Range="0,0.5" />
+    <Property Name="RefractionBumpScale" Type="Float" Range="0,2" />
+    <Property Name="RefractionChromaticAberration" Type="Float" Range="0,0.1" />
+    <Property Name="Wetness" Type="Float" />
+    <Property Name="WetnessShown" Type="Float" />
+    <Property Name="WetnessLevel" Type="Float" Range="0,1.25" />
+    <Property Name="WetnessConst" Type="Float" Range="0,1" />
+    <Property Name="WetnessColor" Type="Color" />
+    <Property Name="WetnessDarkening" Type="Float" Range="0,8" />
+    <Property Name="WetnessSpecGloss" Type="Color" />
+    <Property Name="WetnessEmissiveness" Type="Float" Range="0,20" />
+    <Property Name="WetnessNormalInfluence" Type="Float" Range="0,1" />
+    <Property Name="WetnessUVMult" Type="Float" />
+    <Property Name="RippleMap" Type="Texture" />
+    <Property Name="WetRipples" Type="Float" />
+    <Property Name="RippleMapWet" Type="Texture" />
+    <Property Name="RippleStrength" Type="Float" Range="0.01,2" />
+    <Property Name="RippleTiling" Type="Float" />
+    <Property Name="RippleSpecFilter" Type="Float" />
+    <Property Name="RippleAnimSpeed" Type="Float" />
+    <Property Name="FlowCycleScale" Type="Float" />
+    <Property Name="RippleRefraction" Type="Float" Range="0,2" />
+    <Property Name="WetnessNormMIP" Type="Float" Range="1,8" />
+    <Property Name="WetnessNormStrength" Type="Float" Range="0,4" />
+    <Property Name="WetnessEmissivenessWrap" Type="Float" />
+    <Property Name="WetnessLevelFromGlobal" Type="Float" />
+    <Property Name="WetnessConstFromGlobal" Type="Float" />
+    <Property Name="WetnessFlowGlobalTime" Type="Float" />
+    <Property Name="WetnessMergeWithSnowPerMaterial" Type="Float" />
+    <Property Name="RippleStrengthFromGlobal" Type="Float" />
+    <Property Name="RainIntensityFromGlobal" Type="Float" />
+    <Property Name="WetDroplets" Type="Float" />
+    <Property Name="DropletsMap" Type="Texture" />
+    <Property Name="RainIntensity" Type="Float" Range="0,1" />
+    <Property Name="DropletsTiling" Type="Float" />
+    <Property Name="DropletsAnimSpeed" Type="Float" />
+    <Property Name="RainIntensityFromGlobal" Type="Float" />
+    <Property Name="TessDepth" Type="Float" />
+    <Property Name="TessOffset" Type="Float" Range="0,1" />
+    <Property Name="Tess" Type="Float" Range="1,60" />
+    <Property Name="TessEdgeLengthLimit" Type="Float" Range="2,50" />
+    <Property Name="Phong" Type="Float" Range="0,1" />
+    <Property Name="Snow" Type="Float" />
+    <Property Name="SnowShown" Type="Float" />
+    <Property Name="RippleMapSnow" Type="Texture" />
+    <Property Name="SnowColorAndCoverage" Type="Color" />
+    <Property Name="Frost" Type="Float" Range="0,1" />
+    <Property Name="SnowSpecGloss" Type="Color" />
+    <Property Name="SnowSlopeDamp" Type="Float" Range="0,6" />
+    <Property Name="SnowDiffuseScatteringColor" Type="Color" />
+    <Property Name="SnowDiffuseScatteringExponent" Type="Float" Range="2,20" />
+    <Property Name="SnowDiffuseScatteringOffset" Type="Float" Range="-0.5,0.5" />
+    <Property Name="SnowDeepSmoothen" Type="Float" Range="0,8" />
+    <Property Name="SparkleMapSnow" Type="Texture" />
+    <Property Name="SnowEmissionTransparency" Type="Color" />
+    <Property Name="SnowMicroTiling" Type="Float" />
+    <Property Name="SnowBumpMicro" Type="Float" Range="0.001,0.2" />
+    <Property Name="SnowMacroTiling" Type="Float" />
+    <Property Name="SnowBumpMacro" Type="Float" Range="0.001,0.5" />
+    <Property Name="SnowWorldMapping" Type="Float" />
+    <Property Name="SnowDissolve" Type="Float" Range="0,4" />
+    <Property Name="SnowDissolveMaskOcclusion" Type="Float" Range="0,1" />
+    <Property Name="SnowTranslucencyColor" Type="Color" />
+    <Property Name="SnowGlitterColor" Type="Color" />
+    <Property Name="SnowHeightThreshold" Type="Float" />
+    <Property Name="SnowHeightThresholdTransition" Type="Float" Range="10,4000" />
+    <Property Name="SnowLevelFromGlobal" Type="Float" />
+    <Property Name="FrostFromGlobal" Type="Float" />
+    <Property Name="SnowBumpMicroFromGlobal" Type="Float" />
+    <Property Name="SnowDissolveFromGlobal" Type="Float" />
+    <Property Name="SnowSpecGlossFromGlobal" Type="Float" />
+    <Property Name="SnowGlitterColorFromGlobal" Type="Float" />
+    <Property Name="Glitter" Type="Float" />
+    <Property Name="GlitterShown" Type="Float" />
+    <Property Name="SparkleMap" Type="Texture" />
+    <Property Name="SparkleMapGlitter" Type="Texture" />
+    <Property Name="GlitterColor" Type="Color" />
+    <Property Name="GlitterColor2" Type="Color" />
+    <Property Name="GlitterColorization" Type="Float" Range="0,1" />
+    <Property Name="GlitterDensity" Type="Float" Range="0,1" />
+    <Property Name="GlitterTiling" Type="Float" />
+    <Property Name="GlitterAnimationFrequency" Type="Float" />
+    <Property Name="GlitterFilter" Type="Float" Range="-4,4" />
+    <Property Name="GlitterMask" Type="Float" Range="0,1" />
+    <Property Name="MainShown" Type="Float" />
+    <Property Name="SecondaryShown" Type="Float" />
+    <Property Name="PresetsShown" Type="Float" />
+    <Property Name="ShadowCull" Type="Float" />
+  </Shader>
+  <Shader Name="UI/Default" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+    <Property Name="StencilComp" Type="Float" />
+    <Property Name="Stencil" Type="Float" />
+    <Property Name="StencilOp" Type="Float" />
+    <Property Name="StencilWriteMask" Type="Float" />
+    <Property Name="StencilReadMask" Type="Float" />
+    <Property Name="ColorMask" Type="Float" />
+    <Property Name="UseUIAlphaClip" Type="Float" />
+  </Shader>
+  <Shader Name="UI/Default Font" SourceKind="assets">
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="Color" Type="Color" />
+    <Property Name="StencilComp" Type="Float" />
+    <Property Name="Stencil" Type="Float" />
+    <Property Name="StencilOp" Type="Float" />
+    <Property Name="StencilWriteMask" Type="Float" />
+    <Property Name="StencilReadMask" Type="Float" />
+    <Property Name="ColorMask" Type="Float" />
+    <Property Name="UseUIAlphaClip" Type="Float" />
+  </Shader>
+  <Shader Name="Unlit/Color" Source="abdata/mat_etc_00.unity3d;abdata/studioneo/00.unity3d;abdata/studioneo/Joan6694/projector.unity3d" SourceKind="bundle">
+    <Property Name="Color" Type="Color" />
+  </Shader>
+  <Shader Name="Unlit/MosaicTexture" Source="abdata/mat_cha_00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Unlit/Texture" Source="abdata/studioneo/00.unity3d;abdata/studio/itemobj/honey/00.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Unlit/Transparent" Source="abdata/mat_cha_10.unity3d;abdata/mat_cha_07.unity3d;abdata/mat_cha_01.unity3d;abdata/mat_cha_12.unity3d;abdata/mat_cha_23.unity3d" SourceKind="bundle">
+    <Property Name="MainTex" Type="Texture" />
+  </Shader>
+  <Shader Name="Xffect/heat_distortion" Source="abdata/mat_etc_15.unity3d;abdata/mat_etc_00.unity3d;abdata/studioneo/00.unity3d" SourceKind="bundle">
+    <Property Name="NoiseTex" Type="Texture" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="HeatTime" Type="Float" Range="0,1.5" />
+    <Property Name="HeatForce" Type="Float" Range="0,0.1" />
+  </Shader>
+  <Shader Name="Xffect/heat_distortion_t2" Source="abdata/mat_etc_19.unity3d;abdata/studioneo/00.unity3d" SourceKind="bundle">
+    <Property Name="NoiseTex" Type="Texture" />
+    <Property Name="MainTex" Type="Texture" />
+    <Property Name="HeatTime" Type="Float" Range="0,1.5" />
+    <Property Name="HeatForce" Type="Float" Range="0,0.1" />
+  </Shader>
+</MaterialEditor>

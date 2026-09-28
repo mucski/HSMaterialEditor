@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>HSMaterialEditor</RootNamespace>
+    <AssemblyName>HSMaterialEditor</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <!-- Upstream Material Editor uses C# 7 syntax (out var, pattern matching, local functions);
+         all of it compiles to plain .NET 3.5 IL. -->
+    <LangVersion>7.3</LangVersion>
+    <!-- PH: HS1 Studio NEO shares PlayHome Studio's codebase (same colorPaletteCtrl/colorMenu,
+         same workspace hierarchy), so upstream's PlayHome branches are the closest fit.
+         HS1: our own guards around the few places HS1 differs from PlayHome. -->
+    <DefineConstants>PH;HS1;Studio</DefineConstants>
+
+    <!-- Honey Select install to build against and copy the DLL into: msbuild /p:HSDir="C:\path\to\HoneySelect" -->
+    <HSDir Condition=" '$(HSDir)' == '' ">..\HoneySelect</HSDir>
+    <ManagedDir>$(HSDir)\StudioNEO_64_Data\Managed</ManagedDir>
+    <PluginsDir>$(HSDir)\Plugins</PluginsDir>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="IllusionPlugin">
+      <HintPath>$(ManagedDir)\IllusionPlugin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(PluginsDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Optional at runtime: without HSUIKit.dll the original Material Editor window is used. -->
+    <Reference Include="HSUIKit">
+      <HintPath>..\HSUIKit\bin\Release\HSUIKit.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HSExtSave">
+      <HintPath>$(PluginsDir)\HSExtSave.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Compat\**\*.cs" />
+    <Compile Include="Upstream\**\*.cs" />
+    <Compile Include="HS1Kit\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Names match what upstream code asks GetManifestResourceStream for. -->
+    <EmbeddedResource Include="Resources\hs1_shaders.xml">
+      <LogicalName>HSMaterialEditor.Resources.hs1_shaders.xml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\UISprites\*.png">
+      <LogicalName>HSMaterialEditor.Resources.UISprites.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\MaterialEditorIcon.png">
+      <LogicalName>KK_Plugins.Resources.MaterialEditorIcon.png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginsDir)" ContinueOnError="true" />
+  </Target>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
