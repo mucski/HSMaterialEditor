@@ -189,15 +189,18 @@ namespace HSMaterialEditor
             LayoutElement ble = box.gameObject.AddComponent<LayoutElement>();
             ble.flexibleHeight = 1f;
             ble.minHeight = 120f;
-            Image boxBg = box.gameObject.AddComponent<Image>();
+            Image boxBg = _boxBg = box.gameObject.AddComponent<Image>();
             Kit.SetSprite(boxBg, Sprites.Rounded(Theme.RadiusSmall));
             boxBg.color = ListBackground;
+            Theme.Changed += OnThemeChanged;
             boxBg.raycastTarget = false;
             _scroll = KitScroll.Create(box, 0, 0, 0f, true, false);
             _content = _scroll.Content;
             _empty = KitText.Create(box, "", TextRole.Dim, true);
             _empty.Text.alignment = TextAnchor.MiddleCenter;
             Kit.Fill(_empty.Text.rectTransform, 30f, 0f, 30f, 0f);
+
+            BuildTextureSaveRow(c);
 
             RectTransform hintHolder = Kit.Rect(c, "HintHolder");
             Kit.Layout(hintHolder.gameObject, -1f, 18f);
@@ -207,6 +210,36 @@ namespace HSMaterialEditor
             hint.Text.verticalOverflow = VerticalWrapMode.Truncate;
 
             _window.Rect.gameObject.SetActive(false);
+        }
+
+        // Where imported textures go when the scene is saved (HS1LinkedTextures). Embedded is the default.
+        private KitSegmented _textureSave;
+
+        private void BuildTextureSaveRow(RectTransform parent)
+        {
+            RectTransform row = KitLayout.Row(parent, 8f);
+            Kit.Layout(row.gameObject, -1f, 30f);
+            KitText label = KitText.Create(row, "Imported textures on save", TextRole.Dim, false);
+            label.Text.alignment = TextAnchor.MiddleLeft;
+            Kit.Layout(label.gameObject, 170f, 30f);
+            _textureSave = KitSegmented.Create(row, new[] { "Embedded", "Linked folder", "Shared in scene" }, HS1LinkedTextures.SaveMode, delegate(int i)
+            {
+                HS1LinkedTextures.SaveMode = i;
+            });
+            Kit.Layout(_textureSave.gameObject, 360f, 30f);
+            KitTooltip.Attach(_textureSave.gameObject, "Embedded: textures are stored inside the scene file (works anywhere).\nLinked folder: the scene only stores a reference; the image is kept once in " + HS1LinkedTextures.DefaultFolder + ". Scenes stay small but only show those textures on a PC that has the files.\nShared in scene: each image is stored once in the scene file, even when several characters and items use it. Smaller scenes that still work anywhere, but older versions of Material Editor load them without those textures.");
+            RectTransform spacer = Kit.Rect(row, "Spacer");
+            spacer.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            KitButton pack = KitButton.Create(row, "Pack textures into scene", ButtonStyle.Secondary, delegate
+            {
+                string text = HS1LinkedTextures.Pack();
+                if (_textureSave != null) _textureSave.Select(0, false);
+                KitToast.Show("Pack textures", text, ToastKind.Info, 6f);
+            });
+            LayoutElement ple = pack.GetComponent<LayoutElement>();
+            ple.preferredHeight = 28f;
+            ple.minHeight = 28f;
+            KitTooltip.Attach(pack.gameObject, "Before sharing a scene: switch back to Embedded so the next save stores every linked texture inside the scene.");
         }
 
         internal static Color ListBackground { get { return Kit.Shade(Theme.Surface, -0.18f); } }
@@ -490,6 +523,27 @@ namespace HSMaterialEditor
             Stack<KitMERow> stack;
             if (!_pool.TryGetValue(row.Type, out stack)) _pool[row.Type] = stack = new Stack<KitMERow>();
             stack.Push(row);
+        }
+
+        private Image _boxBg;
+
+        // Rows take their colours from the theme when they're built and are then pooled, so a theme switch
+        // left the open list in the old theme (dark rows on Candy Light, invisible names). Rebuild them.
+        private void OnThemeChanged()
+        {
+            if (_boxBg == null) return;
+            Kit.SetSprite(_boxBg, Sprites.Rounded(Theme.RadiusSmall));
+            _boxBg.color = ListBackground;
+            ReleaseAll();
+            foreach (Stack<KitMERow> stack in _pool.Values)
+                foreach (KitMERow row in stack) Destroy(row.Rect.gameObject);
+            _pool.Clear();
+            Flatten();
+        }
+
+        private void OnDestroy()
+        {
+            Theme.Changed -= OnThemeChanged;
         }
 
         private void ReleaseAll()

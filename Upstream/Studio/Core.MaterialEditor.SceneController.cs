@@ -50,12 +50,23 @@ namespace KK_Plugins.MaterialEditor
                     IDsToPurge.Add(texID);
 
             for (var i = 0; i < IDsToPurge.Count; i++)
+#if HS1 // HS1: free the texture too (animated textures and wrap locks are held by static lists until disposed)
+            {
+                if (!HSMaterialEditor.PresetApi.Exporting && TextureDictionary.TryGetValue(IDsToPurge[i], out var purged)) purged?.Dispose();
                 TextureDictionary.Remove(IDsToPurge[i]);
+            }
+#else
+                TextureDictionary.Remove(IDsToPurge[i]);
+#endif
 
+#if HS1 // HS1: texture dictionary + texture edit list, embedded or linked (HS1LinkedTextures)
+            HSMaterialEditor.HS1LinkedTextures.WriteTextures(data, TextureDictionary, MaterialTexturePropertyList, x => x.TexID, HSMaterialEditor.HS1LinkedTextures.LinkMode && !HSMaterialEditor.PresetApi.Exporting, out var hs1MainTextureProperties);
+#else
             if (TextureDictionary.Count > 0)
                 data.data.Add(nameof(TextureDictionary), MessagePackSerializer.Serialize(TextureDictionary.ToDictionary(pair => pair.Key, pair => pair.Value.Data)));
             else
                 data.data.Add(nameof(TextureDictionary), null);
+#endif
 
             if (RendererPropertyList.Count > 0)
                 data.data.Add(nameof(RendererPropertyList), MessagePackSerializer.Serialize(RendererPropertyList));
@@ -77,10 +88,17 @@ namespace KK_Plugins.MaterialEditor
             else
                 data.data.Add(nameof(MaterialColorPropertyList), null);
 
+#if HS1 // HS1: edits using linked textures are stored under LinkedTexturePropertyList instead
+            if (hs1MainTextureProperties.Count > 0)
+                data.data.Add(nameof(MaterialTexturePropertyList), MessagePackSerializer.Serialize(hs1MainTextureProperties));
+            else
+                data.data.Add(nameof(MaterialTexturePropertyList), null);
+#else
             if (MaterialTexturePropertyList.Count > 0)
                 data.data.Add(nameof(MaterialTexturePropertyList), MessagePackSerializer.Serialize(MaterialTexturePropertyList));
             else
                 data.data.Add(nameof(MaterialTexturePropertyList), null);
+#endif
 
             if (MaterialShaderList.Count > 0)
                 data.data.Add(nameof(MaterialShaderList), MessagePackSerializer.Serialize(MaterialShaderList));
@@ -103,6 +121,9 @@ namespace KK_Plugins.MaterialEditor
         protected override void OnSceneLoad(SceneOperationKind operation, ReadOnlyDictionary<int, ObjectCtrlInfo> loadedItems)
         {
             var data = GetExtendedData();
+#if HS1
+            HSMaterialEditor.HS1LinkedTextures.BeginLoad();
+#endif
 
             if (operation == SceneOperationKind.Clear || operation == SceneOperationKind.Load)
             {
@@ -111,6 +132,11 @@ namespace KK_Plugins.MaterialEditor
                 MaterialColorPropertyList.Clear();
                 MaterialTexturePropertyList.Clear();
                 MaterialShaderList.Clear();
+#if HS1 // HS1: free the textures (see OnSceneSave); keyword edits must not carry over into the next scene
+                foreach (var container in TextureDictionary.Values) container?.Dispose();
+                MaterialKeywordPropertyList.Clear();
+                MaterialEditorAPI.MaterialAPI.PruneRecalculatedNormals();
+#endif
                 TextureDictionary.Clear();
                 MaterialCopyList.Clear();
             }
@@ -120,6 +146,17 @@ namespace KK_Plugins.MaterialEditor
 
             var importDictionary = new Dictionary<int, int>();
 
+#if HS1 // HS1: textures saved as linear (HS1LinkedTextures.LinearKey) are loaded that way
+            var hs1Linear = HSMaterialEditor.HS1LinkedTextures.LinearIDs(data);
+            if (operation == SceneOperationKind.Load)
+                if (data.data.TryGetValue(nameof(TextureDictionary), out var texDic) && texDic != null)
+                    TextureDictionary = MessagePackSerializer.Deserialize<Dictionary<int, byte[]>>((byte[])texDic).ToDictionary(pair => pair.Key, pair => HSMaterialEditor.HS1LinkedTextures.Embedded(pair.Value, pair.Key, hs1Linear));
+
+            if (operation == SceneOperationKind.Import)
+                if (data.data.TryGetValue(nameof(TextureDictionary), out var texDic) && texDic != null)
+                    foreach (var x in MessagePackSerializer.Deserialize<Dictionary<int, byte[]>>((byte[])texDic))
+                        importDictionary[x.Key] = SetAndGetTextureID(HSMaterialEditor.HS1LinkedTextures.Embedded(x.Value, x.Key, hs1Linear));
+#else
             if (operation == SceneOperationKind.Load)
                 if (data.data.TryGetValue(nameof(TextureDictionary), out var texDic) && texDic != null)
                     TextureDictionary = MessagePackSerializer.Deserialize<Dictionary<int, byte[]>>((byte[])texDic).ToDictionary(pair => pair.Key, pair => new TextureContainer(pair.Value));
@@ -128,6 +165,15 @@ namespace KK_Plugins.MaterialEditor
                 if (data.data.TryGetValue(nameof(TextureDictionary), out var texDic) && texDic != null)
                     foreach (var x in MessagePackSerializer.Deserialize<Dictionary<int, byte[]>>((byte[])texDic))
                         importDictionary[x.Key] = SetAndGetTextureID(x.Value);
+#endif
+
+#if HS1 // HS1: linked textures (HS1LinkedTextures) join the embedded ones under the ID they were saved with
+            HSMaterialEditor.HS1LinkedTextures.ReadTextures(data, (savedID, container) =>
+            {
+                if (operation == SceneOperationKind.Load) TextureDictionary[savedID] = container;
+                else importDictionary[savedID] = SetAndGetTextureID(container);
+            });
+#endif
 
             if (data.data.TryGetValue(nameof(MaterialCopyList), out var materialCopyData) && materialCopyData != null)
             {
@@ -210,9 +256,16 @@ namespace KK_Plugins.MaterialEditor
                 }
             }
 
+#if HS1 // HS1: embedded and linked texture edits (HS1LinkedTextures)
+            var hs1TextureProperties = HSMaterialEditor.HS1LinkedTextures.ReadProperties<MaterialTextureProperty>(data);
+            if (hs1TextureProperties.Count > 0)
+            {
+                var properties = hs1TextureProperties;
+#else
             if (data.data.TryGetValue(nameof(MaterialTexturePropertyList), out var materialTextureProperties) && materialTextureProperties != null)
             {
                 var properties = MessagePackSerializer.Deserialize<List<MaterialTextureProperty>>((byte[])materialTextureProperties);
+#endif
                 for (var i = 0; i < properties.Count; i++)
                 {
                     var loadedProperty = properties[i];
@@ -221,8 +274,12 @@ namespace KK_Plugins.MaterialEditor
                         int? texID = null;
                         if (operation == SceneOperationKind.Import)
                         {
+#if HS1
+                            texID = HSMaterialEditor.HS1LinkedTextures.MapImportID(loadedProperty.TexID, importDictionary);
+#else
                             if (loadedProperty.TexID != null)
                                 texID = importDictionary[(int)loadedProperty.TexID];
+#endif
                         }
                         else
                             texID = loadedProperty.TexID;
@@ -234,8 +291,12 @@ namespace KK_Plugins.MaterialEditor
                         if (newTextureProperty.TexID != null)
                             HSMaterialEditor.HS1TextureOriginals.RememberByName(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property);
 #endif
+#if HS1 // HS1: texture, removed texture, or a missing linked file (material left as it is, edit and link kept)
+                        setTex = HSMaterialEditor.HS1LinkedTextures.Apply(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, TextureDictionary, newTextureProperty.TexID);
+#else
                         if (newTextureProperty.TexID != null)
                             setTex = SetTexture(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, TextureDictionary[(int)newTextureProperty.TexID].Texture);
+#endif
 
                         bool setOffset = SetTextureOffset(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, newTextureProperty.Offset);
                         bool setScale = SetTextureScale(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, newTextureProperty.Scale);
@@ -331,7 +392,11 @@ namespace KK_Plugins.MaterialEditor
                             if (loadedProperty.TexID != null)
                                 HSMaterialEditor.HS1TextureOriginals.RememberByName(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property);
 #endif
+#if HS1 // HS1: texture, removed texture, or a missing linked file (copied as a link only)
+                            setTex = HSMaterialEditor.HS1LinkedTextures.Apply(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, TextureDictionary, loadedProperty.TexID);
+#else
                             if (loadedProperty.TexID != null) setTex = SetTexture(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, TextureDictionary[(int)newTextureProperty.TexID].Texture);
+#endif
 
                             bool setOffset = SetTextureOffset(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, newTextureProperty.Offset);
                             bool setScale = SetTextureScale(ociItem.objectItem, newTextureProperty.MaterialName, newTextureProperty.Property, newTextureProperty.Scale);
@@ -350,6 +415,61 @@ namespace KK_Plugins.MaterialEditor
             MaterialShaderList.AddRange(materialShaderListNew);
             MaterialCopyList.AddRange(materialCopyListNew);
         }
+
+#if HS1 // HS1: attach presets (HSMaterialEditor.PresetApi). The edits of a few items, written and read with the scene code.
+        // Saves only the edits of the given items, textures embedded. Null when none of them has edits.
+        internal PluginData HS1ExportFor(HashSet<int> ids)
+        {
+            var renderer = new List<RendererProperty>(RendererPropertyList);
+            var floats = new List<MaterialFloatProperty>(MaterialFloatPropertyList);
+            var keywords = new List<MaterialKeywordProperty>(MaterialKeywordPropertyList);
+            var colors = new List<MaterialColorProperty>(MaterialColorPropertyList);
+            var textures = new List<MaterialTextureProperty>(MaterialTexturePropertyList);
+            var shaders = new List<MaterialShader>(MaterialShaderList);
+            var copies = new List<MaterialCopy>(MaterialCopyList);
+            Dictionary<int, TextureContainer> texDict = TextureDictionary;
+            PluginData before = GetExtendedData();
+            try
+            {
+                RendererPropertyList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialFloatPropertyList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialKeywordPropertyList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialColorPropertyList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialTexturePropertyList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialShaderList.RemoveAll(x => !ids.Contains(x.ID));
+                MaterialCopyList.RemoveAll(x => !ids.Contains(x.ID));
+                if (RendererPropertyList.Count + MaterialFloatPropertyList.Count + MaterialKeywordPropertyList.Count + MaterialColorPropertyList.Count
+                    + MaterialTexturePropertyList.Count + MaterialShaderList.Count + MaterialCopyList.Count == 0)
+                    return null;
+                TextureDictionary = new Dictionary<int, TextureContainer>(texDict); // the save purges unused ids from this copy
+                HSMaterialEditor.PresetApi.Exporting = true;
+                return TakeDataForSave();
+            }
+            finally
+            {
+                HSMaterialEditor.PresetApi.Exporting = false;
+                TextureDictionary = texDict;
+                Restore(RendererPropertyList, renderer); Restore(MaterialFloatPropertyList, floats); Restore(MaterialKeywordPropertyList, keywords);
+                Restore(MaterialColorPropertyList, colors); Restore(MaterialTexturePropertyList, textures); Restore(MaterialShaderList, shaders);
+                Restore(MaterialCopyList, copies);
+                SetDataForLoad(before);
+            }
+        }
+
+        private static void Restore<T>(List<T> list, List<T> saved) { list.Clear(); list.AddRange(saved); }
+
+        // Applies saved edits to freshly loaded items, the same way Import Scene does. map: saved scene id -> new object.
+        internal void HS1ImportFor(PluginData data, Dictionary<int, ObjectCtrlInfo> map)
+        {
+            PluginData before = GetExtendedData();
+            try
+            {
+                SetDataForLoad(data);
+                RaiseSceneLoad(SceneOperationKind.Import, new ReadOnlyDictionary<int, ObjectCtrlInfo>(map));
+            }
+            finally { SetDataForLoad(before); }
+        }
+#endif
 
         private void Update()
         {
@@ -574,7 +694,11 @@ namespace KK_Plugins.MaterialEditor
         {
             int highestID = 0;
             foreach (var tex in TextureDictionary)
+#if HS1 // HS1: a missing linked texture has no bytes
+                if (tex.Value.Data != null && !tex.Value.Linear && !tex.Value.HasSampling && tex.Value.Data.SequenceEqual(textureBytes))
+#else
                 if (tex.Value.Data.SequenceEqual(textureBytes))
+#endif
                     return tex.Key;
                 else if (tex.Key > highestID)
                     highestID = tex.Key;
@@ -583,6 +707,85 @@ namespace KK_Plugins.MaterialEditor
             TextureDictionary.Add(highestID, new TextureContainer(textureBytes));
             return highestID;
         }
+
+#if HS1
+        /// <summary>
+        /// SetAndGetTextureID for a linked texture (loaded or missing): reuses an existing entry with the same image.
+        /// </summary>
+        private static int SetAndGetTextureID(TextureContainer container)
+        {
+            int highestID = 0;
+            foreach (var tex in TextureDictionary)
+                if (HSMaterialEditor.HS1LinkedTextures.SameTexture(tex.Value, container))
+                    return tex.Key;
+                else if (tex.Key > highestID)
+                    highestID = tex.Key;
+
+            highestID++;
+            TextureDictionary.Add(highestID, container);
+            return highestID;
+        }
+
+        private MaterialTextureProperty HS1FindTexture(int id, Material material, string propertyName) =>
+            MaterialTexturePropertyList.FirstOrDefault(x => x.ID == id && x.MaterialName == material.NameFormatted() && x.Property == propertyName);
+
+        /// <summary>Sets the slot to no texture; saved as a removal, Reset brings the original back.</summary>
+        internal void HS1RemoveTexture(int id, Material material, string propertyName)
+        {
+            GameObject go = GetObjectByID(id);
+            var textureProperty = HS1FindTexture(id, material, propertyName);
+            HSMaterialEditor.HS1TextureOriginals.Remember(go, material, propertyName, textureProperty != null && textureProperty.TexID != null);
+            SetTexture(go, material.NameFormatted(), propertyName, null);
+            if (textureProperty == null)
+                MaterialTexturePropertyList.Add(new MaterialTextureProperty(id, material.NameFormatted(), propertyName, HSMaterialEditor.HS1LinkedTextures.RemovedID));
+            else
+                textureProperty.TexID = HSMaterialEditor.HS1LinkedTextures.RemovedID;
+        }
+
+        /// <summary>Linear state of the slot's imported texture; null when there is none to switch.</summary>
+        internal bool? HS1GetTextureLinear(int id, Material material, string propertyName)
+        {
+            var textureProperty = HS1FindTexture(id, material, propertyName);
+            if (textureProperty?.TexID == null || !TextureDictionary.TryGetValue((int)textureProperty.TexID, out var container) || container.IsMissing)
+                return null;
+            return container.Linear;
+        }
+
+        internal void HS1SetTextureLinear(int id, Material material, string propertyName, bool linear)
+        {
+            var textureProperty = HS1FindTexture(id, material, propertyName);
+            if (textureProperty?.TexID == null || !TextureDictionary.TryGetValue((int)textureProperty.TexID, out var container) || container.IsMissing || container.Linear == linear)
+                return;
+            int texID = SetAndGetTextureID(container.WithLinear(linear));
+            textureProperty.TexID = texID;
+            SetTexture(GetObjectByID(id), material.NameFormatted(), propertyName, TextureDictionary[texID].Texture);
+        }
+
+        /// <summary>Sampler settings [filter, aniso, wrap] of the slot's imported texture; null when there is none.</summary>
+        internal int[] HS1GetTextureSampling(int id, Material material, string propertyName)
+        {
+            var textureProperty = HS1FindTexture(id, material, propertyName);
+            if (textureProperty?.TexID == null || !TextureDictionary.TryGetValue((int)textureProperty.TexID, out var container) || container.IsMissing)
+                return null;
+            return new[] { container.Filter, container.Aniso, container.Wrap };
+        }
+
+        internal void HS1SetTextureSampling(int id, Material material, string propertyName, int filter, int aniso, int wrap)
+        {
+            var textureProperty = HS1FindTexture(id, material, propertyName);
+            if (textureProperty?.TexID == null || !TextureDictionary.TryGetValue((int)textureProperty.TexID, out var container) || container.IsMissing || container.SameSampling(filter, aniso, wrap))
+                return;
+            int texID = SetAndGetTextureID(container.WithSampling(filter, aniso, wrap));
+            textureProperty.TexID = texID;
+            SetTexture(GetObjectByID(id), material.NameFormatted(), propertyName, TextureDictionary[texID].Texture);
+        }
+
+        /// <summary>Textures used by scene item edits, for "Pack textures into scene".</summary>
+        internal void HS1CountTextures(ref int packable, ref int missing)
+        {
+            HSMaterialEditor.HS1LinkedTextures.Count(TextureDictionary, MaterialTexturePropertyList, x => x.TexID, ref packable, ref missing);
+        }
+#endif
 
         /// <summary>
         /// Copy any edits for the specified object
@@ -623,7 +826,11 @@ namespace KK_Plugins.MaterialEditor
                 if (materialTextureProperty.ID == id && materialTextureProperty.MaterialName == material.NameFormatted())
                 {
                     if (materialTextureProperty.TexID != null)
+#if HS1 // HS1: a missing linked texture has no bytes to copy
+                        CopyData.MaterialTexturePropertyList.Add(new CopyContainer.MaterialTextureProperty(materialTextureProperty.Property, HSMaterialEditor.HS1LinkedTextures.DataOf(TextureDictionary, materialTextureProperty.TexID), materialTextureProperty.Offset, materialTextureProperty.Scale));
+#else
                         CopyData.MaterialTexturePropertyList.Add(new CopyContainer.MaterialTextureProperty(materialTextureProperty.Property, TextureDictionary[(int)materialTextureProperty.TexID].Data, materialTextureProperty.Offset, materialTextureProperty.Scale));
+#endif
                     else
                         CopyData.MaterialTexturePropertyList.Add(new CopyContainer.MaterialTextureProperty(materialTextureProperty.Property, null, materialTextureProperty.Offset, materialTextureProperty.Scale));
                 }
@@ -654,8 +861,12 @@ namespace KK_Plugins.MaterialEditor
             for (var i = 0; i < CopyData.MaterialKeywordPropertyList.Count; i++)
             {
                 var materialKeywordProperty = CopyData.MaterialKeywordPropertyList[i];
+#if HS1 // upstream #195: keywords have no matching property, so the old check skipped every keyword on paste
+                SetMaterialKeywordProperty(id, material, materialKeywordProperty.Property, materialKeywordProperty.Value, setProperty);
+#else
                 if (material.HasProperty($"_{materialKeywordProperty.Property}"))
                     SetMaterialKeywordProperty(id, material, materialKeywordProperty.Property, materialKeywordProperty.Value, setProperty);
+#endif
             }
             for (var i = 0; i < CopyData.MaterialColorPropertyList.Count; i++)
             {
@@ -737,6 +948,12 @@ namespace KK_Plugins.MaterialEditor
                     valueOriginal = renderer.enabled ? "1" : "0";
                 else if (property == RendererProperties.ReceiveShadows)
                     valueOriginal = renderer.receiveShadows ? "1" : "0";
+#if HS1 // upstream #189 / #234
+                else if (property == RendererProperties.UpdateWhenOffscreen)
+                    valueOriginal = renderer is SkinnedMeshRenderer skinned && skinned.updateWhenOffscreen ? "1" : "0";
+                else if (property == RendererProperties.RecalculateNormals)
+                    valueOriginal = "0";
+#endif
                 else
                     valueOriginal = ((int)renderer.shadowCastingMode).ToString();
 
@@ -1080,8 +1297,13 @@ namespace KK_Plugins.MaterialEditor
         public Texture GetMaterialTexture(int id, Material material, string propertyName)
         {
             var textureProperty = MaterialTexturePropertyList.FirstOrDefault(x => x.ID == id && x.MaterialName == material.NameFormatted() && x.Property == propertyName);
+#if HS1
+            if (textureProperty?.TexID != null)
+                return HSMaterialEditor.HS1LinkedTextures.TextureOf(TextureDictionary, textureProperty.TexID, out _);
+#else
             if (textureProperty?.TexID != null)
                 return TextureDictionary[(int)textureProperty.TexID].Texture;
+#endif
             return null;
         }
 
@@ -1717,7 +1939,11 @@ namespace KK_Plugins.MaterialEditor
             /// Check if the TexID, Offset, and Scale are all null. Safe to remove this data if true.
             /// </summary>
             /// <returns></returns>
+#if HS1 // upstream #279: an entry without material or property name never works; treat it as removable
+            public bool NullCheck() => (TexID == null && Offset == null && Scale == null) || Property == null || MaterialName == null;
+#else
             public bool NullCheck() => TexID == null && Offset == null && Scale == null;
+#endif
         }
 
         /// <summary>

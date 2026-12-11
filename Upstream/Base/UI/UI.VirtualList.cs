@@ -153,7 +153,8 @@ namespace MaterialEditorAPI
 #endif
                 {
                     copy = Instantiate(EntryTemplate);
-                    copy.transform.parent = EntryTemplate.transform.parent;
+                    // SetParent(.., true) is exactly what the parent property does, without Unity's "Parent of RectTransform" warning (once per entry).
+                    copy.transform.SetParent(EntryTemplate.transform.parent, true);
                 }
                 var entry = copy.GetComponent<ListEntry>();
                 _cachedEntries.Add(entry);

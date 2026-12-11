@@ -47,6 +47,14 @@ namespace MaterialEditorAPI
         public Action TextureOnExport { get; set; }
         public Action TextureOnImport { get; set; }
         public Action TextureOnReset { get; set; }
+#if HS1 // HS1: set the slot to no texture; linear (raw) sampling of an imported texture
+        public Action TextureOnRemove { get; set; }
+        public Func<bool?> TextureLinearGet { get; set; }
+        public Action<bool> TextureLinearSet { get; set; }
+        /// <summary>[filter, aniso, wrap] of the slot's imported texture (-1 = default), or null.</summary>
+        public Func<int[]> TextureSamplingGet { get; set; }
+        public Action<int, int, int> TextureSamplingSet { get; set; }
+#endif
 
         public Vector2 Offset { get; set; }
         public Vector2 OffsetOriginal { get; set; }
@@ -88,6 +96,20 @@ namespace MaterialEditorAPI
             LabelText = labelText;
         }
 
+#if HS1
+        public int RendererUpdateWhenOffscreen { get; set; }
+        public int RendererUpdateWhenOffscreenOriginal { get; set; }
+        public Action<int> RendererUpdateWhenOffscreenOnChange { get; set; }
+        public Action RendererUpdateWhenOffscreenOnReset { get; set; }
+
+        public int RendererRecalculateNormals { get; set; }
+        public int RendererRecalculateNormalsOriginal { get; set; }
+        public Action<int> RendererRecalculateNormalsOnChange { get; set; }
+        public Action RendererRecalculateNormalsOnReset { get; set; }
+
+        public enum RowItemType { Renderer, RendererEnabled, RendererShadowCastingMode, RendererReceiveShadows, Material, Shader, ShaderRenderQueue, TextureProperty, TextureOffsetScale, ColorProperty, FloatProperty, KeywordProperty, RendererUpdateWhenOffscreen, RendererRecalculateNormals }
+#else
         public enum RowItemType { Renderer, RendererEnabled, RendererShadowCastingMode, RendererReceiveShadows, Material, Shader, ShaderRenderQueue, TextureProperty, TextureOffsetScale, ColorProperty, FloatProperty, KeywordProperty }
+#endif
     }
 }

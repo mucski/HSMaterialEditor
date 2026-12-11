@@ -21,7 +21,11 @@ namespace MaterialEditorAPI
         public static new ManualLogSource Logger;
         public static MaterialEditorPluginBase Instance;
 
+#if HS1 // animated GIF / APNG (HS1AnimatedTextures)
+        internal const string FileFilter = "Images (*.png;.jpg;.gif;.apng)|*.png;*.jpg;*.jpeg;*.gif;*.apng|All files|*.*";
+#else
         internal const string FileFilter = "Images (*.png;.jpg)|*.png;*.jpg|All files|*.*";
+#endif
 
         /// <summary>
         /// Path where textures will be exported

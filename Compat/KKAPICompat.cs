@@ -178,6 +178,7 @@ namespace KKAPI.Studio.SaveLoad
 
         private static void OnExtWrite(string path, XmlTextWriter writer)
         {
+            HSMaterialEditor.HS1LinkedTextures.BeginSceneWrite();
             try
             {
                 PluginData data = _controller != null ? _controller.TakeDataForSave() : null;
@@ -195,12 +196,17 @@ namespace KKAPI.Studio.SaveLoad
                     }
                 }
                 // Character edits live here too in Studio (see CharacterApi.WriteSceneCharacters).
-                KKAPI.Chara.CharacterApi.WriteSceneCharacters(writer);
+                // A failing character must not cost the shared images the item blocks above refer to.
+                try { KKAPI.Chara.CharacterApi.WriteSceneCharacters(writer); }
+                catch (Exception e) { HSMaterialEditor.Log.Write("StudioSaveLoadApi: character write EXCEPTION: " + e); }
+                // Images shared by the blocks above (Shared texture saving); last, so it is written once.
+                HSMaterialEditor.HS1LinkedTextures.WriteScenePool(writer);
             }
             catch (Exception e)
             {
                 HSMaterialEditor.Log.Write("StudioSaveLoadApi: scene write EXCEPTION: " + e);
             }
+            finally { HSMaterialEditor.HS1LinkedTextures.EndSceneWrite(); }
         }
 
         private static PluginData Parse(XmlNode node)
@@ -232,11 +238,13 @@ namespace KKAPI.Studio.SaveLoad
             if (_controller == null) return;
             try
             {
+                HSMaterialEditor.HS1LinkedTextures.BeginSceneRead(__result ? _loadNode : null);
                 _controller.SetDataForLoad(__result ? Parse(_loadNode) : null);
                 _controller.RaiseSceneLoad(SceneOperationKind.Load, new ReadOnlyDictionary<int, ObjectCtrlInfo>(AllObjects()));
                 if (__result) KKAPI.Chara.CharacterApi.ReadSceneCharacters(_loadNode, AllObjects());
             }
             catch (Exception e) { HSMaterialEditor.Log.Write("StudioSaveLoadApi: OnSceneLoad(Load) EXCEPTION: " + e); }
+            finally { HSMaterialEditor.HS1LinkedTextures.EndSceneRead(); }
             _loadNode = null;
         }
 
@@ -281,11 +289,13 @@ namespace KKAPI.Studio.SaveLoad
             if (_controller == null || !__result) return;
             try
             {
+                HSMaterialEditor.HS1LinkedTextures.BeginSceneRead(_importNode);
                 _controller.SetDataForLoad(Parse(_importNode));
                 _controller.RaiseSceneLoad(SceneOperationKind.Import, new ReadOnlyDictionary<int, ObjectCtrlInfo>(OldKeyMap()));
                 KKAPI.Chara.CharacterApi.ReadSceneCharacters(_importNode, OldKeyMap());
             }
             catch (Exception e) { HSMaterialEditor.Log.Write("StudioSaveLoadApi: OnSceneLoad(Import) EXCEPTION: " + e); }
+            finally { HSMaterialEditor.HS1LinkedTextures.EndSceneRead(); }
             _importNode = null;
             _importOldKeys.Clear();
         }

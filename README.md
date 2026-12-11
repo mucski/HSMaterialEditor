@@ -41,6 +41,75 @@ Select an item or a character in the Workspace list and click the Material Edito
 - The original Material Editor window is still available: set `UseKitUI=False` in `UserData\modprefs.ini`, section
   `[HSMaterialEditor]`.
 
+### Imported textures: embedded, linked or shared
+
+The Import texture dialog opens in `UserData\MaterialEditor` and then remembers the last folder you used.
+
+By default an imported texture is stored inside the scene file (**Embedded**), so the scene works anywhere,
+but every different image makes the scene file bigger. The switch at the bottom of the Material Editor window can
+change this to **Linked folder**: when you save a scene, each imported image is written once to
+`UserData\MaterialEditor\_LocalTextures` (named `ME_LocalTex_<code>.png`) and the scene only keeps a reference.
+Scenes stay small and images used in several scenes are stored once. This applies to items and to characters saved in
+the scene. The setting is remembered (`TextureSaveMode` in `UserData\modprefs.ini`, section `[HSMaterialEditor]`;
+`LinkedTexturePath` can point to another folder).
+
+- **Sharing a scene**: a linked texture only shows on a PC that has the file. Before sharing, click **Pack textures
+  into scene** (this switches back to Embedded) and save the scene again; every linked texture is then stored inside it.
+- **Missing file**: if a linked file isn't found, the log names it and a message appears; the material keeps its
+  original texture, and the link stays in the scene when you save it, so copying the file back later restores it.
+- **Older versions** of this plugin don't know linked textures: they show those materials with their original texture
+  (texture offset/scale edits on those slots are skipped too), and if such a version saves the scene, the links are
+  lost. Embedded textures work in every version.
+- Don't delete files from `_LocalTextures` while scenes still use them; there is no automatic clean-up.
+
+**Shared in scene** is the third choice. Embedded stores an image again for every character that uses it (five copies of
+a character carry five copies of their textures). Shared stores each image only once inside the scene file, however
+many characters and items use it, so the scene still works anywhere and stays smaller. Older versions of this plugin
+load such a scene without those textures (as with linked textures, the materials keep their originals). Character
+cards saved on their own are always embedded.
+
+### Removing a texture, Colour or Linear
+
+- **Remove** (next to Import, or right-click the thumbnail) sets the slot to no texture. It is saved with the scene;
+  Reset brings the original texture back. Older versions of this plugin ignore the removal and show the original.
+- **Right-click an imported texture's thumbnail** to choose **Colour (sRGB)** (the default) or **Linear (like
+  RendererEditor)**. Studio renders in linear colour space: Colour decodes the image as a colour picture, Linear uses
+  the raw values, which is right for normal maps and masks and makes colour images look lighter, the way
+  RendererEditor shows them. The choice is saved with the scene; older versions show the texture as Colour. Only
+  imported textures can be switched (the game's own textures can't be re-read). Copy/paste of edits pastes the
+  texture as Colour.
+
+### Animated textures (GIF, APNG)
+
+**Import…** also accepts animated GIF and APNG files. The texture plays in a loop at the file's own speed on every
+material that uses it. Colour/Linear and Sampling work as for any imported texture. The scene keeps the original
+file, in all three save modes. Older versions of this plugin show the first frame as a still image (in Embedded saves).
+Every frame stays in video memory while the texture is in use, so long or large animations take a lot of it.
+
+### Texture sampling (filter, aniso, wrap)
+
+Right-click an imported texture's thumbnail and choose **Sampling…** to set, like RendererEditor's image properties:
+
+- **Filter:** Point (sharp pixels), Bilinear, Trilinear (smoother at a distance).
+- **Anisotropic level** 1-16: keeps the texture sharp on surfaces seen at a shallow angle, such as floors.
+- **Wrap:** Repeat (tiles) or Clamp (edge pixels stretch, no tiling seams).
+
+**Default** (and aniso 0) leaves the setting as Material Editor always had it. The settings belong to the texture,
+are saved with the scene, and the row's info shows them. Older versions of this plugin ignore them. Only imported
+textures can be changed.
+
+### Skinned renderer options
+
+Skinned renderers (characters, clothes, hair, posable items) have two more switches under the renderer:
+
+- **Update When Off-Screen** keeps the mesh updating while it is outside the camera view. Turn it on if a part
+  vanishes or flickers at the screen edge (its bounds stop following the pose).
+- **Recalculate Normals** rebuilds the mesh's shading normals from its own shape. It can fix dark patches or hard
+  edges on ported meshes with broken normals; it does nothing useful on meshes that are already fine. Reset puts the
+  original mesh back.
+
+Both are saved with the scene; older versions of this plugin ignore them.
+
 ### Timeline
 
 Click the name of a property in the Material Editor window (it turns cyan) to select it, then add the matching "Material Editor" interpolable in Timeline.
@@ -74,6 +143,12 @@ making packs are included; see `README_ShaderPacks.md` for installing, making pa
 
 ## Changes
 
+- **0.3.0** - Imported textures can be saved embedded (as before), in a linked folder, or shared once per scene
+  (smaller scenes when the same image is used many times). Animated GIF and APNG textures. Remove a texture,
+  Colour/Linear switch and per-texture filter, anisotropic level and wrap mode (thumbnail right-click menu). Update
+  When Off-Screen and Recalculate Normals for skinned renderers. The import dialog opens in the last used folder.
+  Fixes from the original Material Editor: keyword paste, broken texture entries, and OBJ export with the baked
+  mesh and world position options. Fixed the Receive Shadows reset value. Needs HSUIKit 1.8.1 (included).
 - **0.2.0** - New Material Editor window (folding renderer and material groups, texture thumbnails, scrubbable
   numbers). Shader packs: add new shaders from `UserData\MaterialEditor\ShaderPacks\`, with an example pack and a
   Unity 5.3.5 export tool for making packs. One "Shader not found" message when a scene uses a shader that isn't
@@ -106,6 +181,8 @@ Source layout: `Upstream\` holds the original Material Editor source, with Honey
 
 - Material Editor: DeathWeasel and the IllusionMods contributors - https://github.com/IllusionMods/KK_Plugins
 - HSExtSave and Timeline: Joan6694
+- GIF decoding: mgGif by Gwaredd Mountain (MIT, `Upstream\ThirdParty\mgGif\LICENSE.txt`); APNG decoding: LibAPNG by
+  Amemiya (MIT, `Upstream\ThirdParty\LibAPNG\LICENSE.txt`), both as used by the original Material Editor
 
 Licensed under the GNU General Public License v3.0, the same as the original Material Editor. See `LICENSE`.
 HSUIKit is included under the same license; source: https://github.com/mucski/HSUIKit. This plugin's source:

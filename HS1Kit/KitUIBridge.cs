@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using HSKitGuard;
 using MaterialEditorAPI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,6 +17,17 @@ namespace HSMaterialEditor
     internal static class KitUIBridge
     {
         private static int _mode; // 0 undecided, 1 kit, 2 upstream
+        private static bool _kitVersionOk = true;
+
+        // Called from Plugin.OnApplicationStart (the only time KitGuard can add its banner). Skipped
+        // when UseKitUI is off: the upstream window needs no kit, so there is nothing to warn about.
+        public static void GuardCheck()
+        {
+            bool wanted = true;
+            try { wanted = IllusionPlugin.ModPrefs.GetBool("HSMaterialEditor", "UseKitUI", true, true); }
+            catch (Exception) { }
+            if (wanted) _kitVersionOk = KitGuard.Check("HSMaterialEditor", "1.8.1");
+        }
 
         public static bool Active
         {
@@ -33,6 +45,7 @@ namespace HSMaterialEditor
             try { wanted = IllusionPlugin.ModPrefs.GetBool("HSMaterialEditor", "UseKitUI", true, true); }
             catch (Exception e) { Log.Write("KitUIBridge: reading UseKitUI failed: " + e.Message); }
             if (!wanted) { Log.Write("KitUIBridge: UseKitUI=False - upstream window."); return; }
+            if (!_kitVersionOk) { Log.Write("KitUIBridge: HSUIKit.dll missing or too old - upstream window."); return; }
             if (!KitLoaded()) { Log.Write("KitUIBridge: HSUIKit.dll not loaded - upstream window."); return; }
             try
             {

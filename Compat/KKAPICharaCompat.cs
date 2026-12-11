@@ -213,6 +213,14 @@ namespace KKAPI.Chara
 
         internal static void WriteSceneCharacters(XmlTextWriter writer)
         {
+            // Characters written into a scene may link their textures (HS1LinkedTextures); card saves never do.
+            HSMaterialEditor.HS1LinkedTextures.SceneSaveActive = true;
+            try { WriteSceneCharactersCore(writer); }
+            finally { HSMaterialEditor.HS1LinkedTextures.SceneSaveActive = false; }
+        }
+
+        private static void WriteSceneCharactersCore(XmlTextWriter writer)
+        {
             foreach (KeyValuePair<int, ObjectCtrlInfo> kv in Singleton<global::Studio.Studio>.Instance.dicObjectCtrl)
             {
                 OCIChar oci = kv.Value as OCIChar;
@@ -226,6 +234,14 @@ namespace KKAPI.Chara
                 writer.WriteAttributeString("id", kv.Key.ToString());
                 PluginDataXml.Write(writer, data);
                 writer.WriteEndElement();
+                // Shared texture saving left references to the scene's image pool in the kept data;
+                // store it self-contained again for anything that reads it after the save.
+                if (HSMaterialEditor.HS1LinkedTextures.SaveMode == 2)
+                {
+                    HSMaterialEditor.HS1LinkedTextures.SceneSaveActive = false;
+                    try { c.RaiseCardBeingSaved(); }
+                    finally { HSMaterialEditor.HS1LinkedTextures.SceneSaveActive = true; }
+                }
             }
         }
 

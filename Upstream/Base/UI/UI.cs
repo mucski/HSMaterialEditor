@@ -302,7 +302,11 @@ namespace MaterialEditorAPI
 
                 //Renderer ReceiveShadows
                 bool valueReceiveShadowsOriginal = rend.receiveShadows;
+#if HS1 // v241 read the Shadow Casting Mode original here
+                temp = GetRendererPropertyValueOriginal(data, rend, RendererProperties.ReceiveShadows, go);
+#else
                 temp = GetRendererPropertyValueOriginal(data, rend, RendererProperties.ShadowCastingMode, go);
+#endif
                 if (!temp.IsNullOrEmpty())
                     valueReceiveShadowsOriginal = temp == "1";
                 var rendererReceiveShadowsItem = new ItemInfo(ItemInfo.RowItemType.RendererReceiveShadows, "Receive Shadows")
@@ -313,6 +317,31 @@ namespace MaterialEditorAPI
                     RendererReceiveShadowsOnReset = () => RemoveRendererProperty(data, rend, RendererProperties.ReceiveShadows, go)
                 };
                 items.Add(rendererReceiveShadowsItem);
+
+#if HS1 // upstream #234 / #189: skinned renderers only; rows only the kit window draws
+                if (rend is SkinnedMeshRenderer skinned && HSMaterialEditor.KitUIBridge.Active)
+                {
+                    bool valueUpdateWhenOffscreenOriginal = skinned.updateWhenOffscreen;
+                    temp = GetRendererPropertyValueOriginal(data, rend, RendererProperties.UpdateWhenOffscreen, go);
+                    if (!temp.IsNullOrEmpty())
+                        valueUpdateWhenOffscreenOriginal = temp == "1";
+                    items.Add(new ItemInfo(ItemInfo.RowItemType.RendererUpdateWhenOffscreen, "Update When Off-Screen")
+                    {
+                        RendererUpdateWhenOffscreen = skinned.updateWhenOffscreen ? 1 : 0,
+                        RendererUpdateWhenOffscreenOriginal = valueUpdateWhenOffscreenOriginal ? 1 : 0,
+                        RendererUpdateWhenOffscreenOnChange = value => SetRendererProperty(data, rend, RendererProperties.UpdateWhenOffscreen, value.ToString(), go),
+                        RendererUpdateWhenOffscreenOnReset = () => RemoveRendererProperty(data, rend, RendererProperties.UpdateWhenOffscreen, go)
+                    });
+
+                    items.Add(new ItemInfo(ItemInfo.RowItemType.RendererRecalculateNormals, "Recalculate Normals")
+                    {
+                        RendererRecalculateNormals = HasRecalculatedNormals(rend) ? 1 : 0,
+                        RendererRecalculateNormalsOriginal = 0,
+                        RendererRecalculateNormalsOnChange = value => SetRendererProperty(data, rend, RendererProperties.RecalculateNormals, value.ToString(), go),
+                        RendererRecalculateNormalsOnReset = () => RemoveRendererProperty(data, rend, RendererProperties.RecalculateNormals, go)
+                    });
+                }
+#endif
             }
 
             foreach (var mat in matList.Values)
@@ -389,7 +418,11 @@ namespace MaterialEditorAPI
                             };
                             textureItem.TextureOnImport = () =>
                             {
+#if HS1 // HS1: start in the last folder used, else UserData\MaterialEditor (Unity's forward-slash dataPath opened the drive root)
+                                OpenFileDialog.Show(OnFileAccept, "Open image", HSMaterialEditor.HS1LinkedTextures.ImportFolder(), FileFilter);
+#else
                                 OpenFileDialog.Show(OnFileAccept, "Open image", Application.dataPath, FileFilter);
+#endif
 
                                 void OnFileAccept(string[] strings)
                                 {
@@ -400,6 +433,9 @@ namespace MaterialEditorAPI
                                         return;
                                     }
                                     string filePath = strings[0];
+#if HS1
+                                    HSMaterialEditor.HS1LinkedTextures.RememberImportFolder(filePath);
+#endif
 
                                     SetMaterialTexture(data, mat, propertyName, filePath, go);
 
@@ -423,6 +459,13 @@ namespace MaterialEditorAPI
                                 }
                             };
                             textureItem.TextureOnReset = () => RemoveMaterialTexture(data, mat, propertyName, go);
+#if HS1
+                            textureItem.TextureOnRemove = () => HS1RemoveTexture(data, mat, propertyName, go);
+                            textureItem.TextureLinearGet = () => HS1GetTextureLinear(data, mat, propertyName, go);
+                            textureItem.TextureLinearSet = linear => HS1SetTextureLinear(data, mat, propertyName, go, linear);
+                            textureItem.TextureSamplingGet = () => HS1GetTextureSampling(data, mat, propertyName, go);
+                            textureItem.TextureSamplingSet = (filterMode, anisoLevel, wrapMode) => HS1SetTextureSampling(data, mat, propertyName, go, filterMode, anisoLevel, wrapMode);
+#endif
                             items.Add(textureItem);
 
                             Vector2 textureOffset = mat.GetTextureOffset($"_{propertyName}");
@@ -596,6 +639,13 @@ namespace MaterialEditorAPI
         public abstract bool GetMaterialTextureValueOriginal(object data, Material material, string propertyName, GameObject gameObject);
         public abstract void SetMaterialTexture(object data, Material material, string propertyName, string filePath, GameObject gameObject);
         public abstract void RemoveMaterialTexture(object data, Material material, string propertyName, GameObject gameObject);
+#if HS1
+        public virtual void HS1RemoveTexture(object data, Material material, string propertyName, GameObject gameObject) { }
+        public virtual bool? HS1GetTextureLinear(object data, Material material, string propertyName, GameObject gameObject) { return null; }
+        public virtual void HS1SetTextureLinear(object data, Material material, string propertyName, GameObject gameObject, bool linear) { }
+        public virtual int[] HS1GetTextureSampling(object data, Material material, string propertyName, GameObject gameObject) { return null; }
+        public virtual void HS1SetTextureSampling(object data, Material material, string propertyName, GameObject gameObject, int filter, int aniso, int wrap) { }
+#endif
 
         public abstract Vector2? GetMaterialTextureOffsetOriginal(object data, Material material, string propertyName, GameObject gameObject);
         public abstract void SetMaterialTextureOffset(object data, Material material, string propertyName, Vector2 value, GameObject gameObject);

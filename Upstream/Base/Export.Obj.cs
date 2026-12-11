@@ -46,8 +46,15 @@ namespace MaterialEditorAPI
             }
             else return "";
 
+#if HS1 // upstream #347/#395: only a baked skinned mesh carries the object's scale; meshes are not scaled twice and normals follow the world transform
+            bool baked = MaterialEditorPluginBase.ExportBakedMesh.Value && MaterialEditorPluginBase.ExportBakedWorldPosition.Value;
+            bool bakedSkinned = MaterialEditorPluginBase.ExportBakedMesh.Value && rend is SkinnedMeshRenderer;
+            Matrix4x4 invScale = bakedSkinned ? Matrix4x4.Scale(rend.transform.lossyScale).inverse : Matrix4x4.identity;
+            Matrix4x4 invScaleTranspose = invScale.transpose;
+#else
             var scale = rend.transform.lossyScale;
             var inverseScale = Matrix4x4.Scale(scale).inverse;
+#endif
 
             StringBuilder sb = new StringBuilder();
 
@@ -57,6 +64,16 @@ namespace MaterialEditorAPI
 
                 sb.AppendLine($"g {rend.NameFormatted()}_{x}");
 
+#if HS1
+                Vector3[] vertices = subMesh.vertices;
+                for (var i = 0; i < vertices.Length; i++)
+                {
+                    Vector3 v = bakedSkinned ? invScale.MultiplyPoint3x4(vertices[i]) : vertices[i];
+                    if (baked)
+                        v = rend.transform.TransformPoint(v);
+                    sb.AppendLine($"v {-v.x} {v.y} {v.z}");
+                }
+#else
                 for (var i = 0; i < subMesh.vertices.Length; i++)
                 {
                     Vector3 v = subMesh.vertices[i];
@@ -64,6 +81,7 @@ namespace MaterialEditorAPI
                         v = rend.transform.TransformPoint(inverseScale.MultiplyPoint(v));
                     sb.AppendLine($"v {-v.x} {v.y} {v.z}");
                 }
+#endif
 
                 for (var i = 0; i < subMesh.uv.Length; i++)
                 {
@@ -71,11 +89,22 @@ namespace MaterialEditorAPI
                     sb.AppendLine($"vt {v.x} {v.y}");
                 }
 
+#if HS1
+                Vector3[] normals = subMesh.normals;
+                for (var i = 0; i < normals.Length; i++)
+                {
+                    Vector3 v = bakedSkinned ? invScaleTranspose.MultiplyVector(normals[i]).normalized : normals[i];
+                    if (baked)
+                        v = rend.transform.TransformDirection(v);
+                    sb.AppendLine($"vn {-v.x} {v.y} {v.z}");
+                }
+#else
                 for (var i = 0; i < subMesh.normals.Length; i++)
                 {
                     Vector3 v = subMesh.normals[i];
                     sb.AppendLine($"vn {-v.x} {v.y} {v.z}");
                 }
+#endif
 
                 int[] triangles = subMesh.GetTriangles(x);
                 for (int i = 0; i < triangles.Length; i += 3)

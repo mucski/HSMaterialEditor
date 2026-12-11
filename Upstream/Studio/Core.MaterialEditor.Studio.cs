@@ -601,6 +601,43 @@ namespace KK_Plugins.MaterialEditor
             else
                 GetSceneController().SetMaterialTextureFromFile((int)data, material, propertyName, filePath, true);
         }
+#if HS1
+        public override void HS1RemoveTexture(object data, Material material, string propertyName, GameObject go)
+        {
+            if (data is ObjectData objectData)
+                MaterialEditorPlugin.GetCharaController(go.GetComponentInParent<ChaControl>()).HS1RemoveTexture(objectData.Slot, objectData.ObjectType, material, propertyName, go);
+            else
+                GetSceneController().HS1RemoveTexture((int)data, material, propertyName);
+        }
+        public override bool? HS1GetTextureLinear(object data, Material material, string propertyName, GameObject go)
+        {
+            if (data is ObjectData objectData)
+                return MaterialEditorPlugin.GetCharaController(go.GetComponentInParent<ChaControl>()).HS1GetTextureLinear(objectData.Slot, objectData.ObjectType, material, propertyName);
+            return GetSceneController().HS1GetTextureLinear((int)data, material, propertyName);
+        }
+        public override void HS1SetTextureLinear(object data, Material material, string propertyName, GameObject go, bool linear)
+        {
+            if (data is ObjectData objectData)
+                MaterialEditorPlugin.GetCharaController(go.GetComponentInParent<ChaControl>()).HS1SetTextureLinear(objectData.Slot, objectData.ObjectType, material, propertyName, go, linear);
+            else
+                GetSceneController().HS1SetTextureLinear((int)data, material, propertyName, linear);
+        }
+#endif
+#if HS1
+        public override int[] HS1GetTextureSampling(object data, Material material, string propertyName, GameObject go)
+        {
+            if (data is ObjectData objectData)
+                return MaterialEditorPlugin.GetCharaController(go.GetComponentInParent<ChaControl>()).HS1GetTextureSampling(objectData.Slot, objectData.ObjectType, material, propertyName);
+            return GetSceneController().HS1GetTextureSampling((int)data, material, propertyName);
+        }
+        public override void HS1SetTextureSampling(object data, Material material, string propertyName, GameObject go, int filter, int aniso, int wrap)
+        {
+            if (data is ObjectData objectData)
+                MaterialEditorPlugin.GetCharaController(go.GetComponentInParent<ChaControl>()).HS1SetTextureSampling(objectData.Slot, objectData.ObjectType, material, propertyName, go, filter, aniso, wrap);
+            else
+                GetSceneController().HS1SetTextureSampling((int)data, material, propertyName, filter, aniso, wrap);
+        }
+#endif
         public override void RemoveMaterialTexture(object data, Material material, string propertyName, GameObject go)
         {
             if (data is ObjectData objectData)

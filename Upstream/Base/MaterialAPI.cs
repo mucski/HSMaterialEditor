@@ -281,8 +281,98 @@ namespace MaterialEditorAPI
                 return SetRendererShadowCastingMode(gameObject, rendererName, (UnityEngine.Rendering.ShadowCastingMode)value);
             if (propertyName == RendererProperties.ReceiveShadows)
                 return SetRendererReceiveShadows(gameObject, rendererName, value == 1);
+#if HS1 // upstream #189 / #234
+            if (propertyName == RendererProperties.RecalculateNormals)
+                return SetRendererRecalculateNormals(gameObject, rendererName, value == 1);
+            if (propertyName == RendererProperties.UpdateWhenOffscreen)
+                return SetRendererUpdateWhenOffscreen(gameObject, rendererName, value == 1);
+#endif
             return false;
         }
+
+#if HS1
+        private static readonly HashSet<Texture> HS1WrapLocked = new HashSet<Texture>();
+
+        /// <summary>Marks a texture whose wrap mode SetTexture must not overwrite with the replaced texture's.</summary>
+        public static void HS1LockWrap(Texture tex, bool locked)
+        {
+            if (tex == null) return;
+            if (locked) HS1WrapLocked.Add(tex); else HS1WrapLocked.Remove(tex);
+        }
+
+        /// <summary>
+        /// Keep a skinned renderer animating (and its bounds updating) while it is off-screen.
+        /// </summary>
+        public static bool SetRendererUpdateWhenOffscreen(GameObject gameObject, string rendererName, bool value)
+        {
+            bool didSet = false;
+            foreach (var renderer in GetRendererList(gameObject))
+            {
+                if (renderer is SkinnedMeshRenderer skinned && renderer.NameFormatted() == rendererName)
+                {
+                    skinned.updateWhenOffscreen = value;
+                    didSet = true;
+                }
+            }
+            return didSet;
+        }
+
+        // Renderers showing a copy of their mesh with recalculated normals -> the mesh they had before.
+        private static readonly Dictionary<SkinnedMeshRenderer, Mesh> RecalculatedNormalsOriginals = new Dictionary<SkinnedMeshRenderer, Mesh>();
+
+        /// <summary>True when the renderer shows a mesh copy with recalculated normals.</summary>
+        public static bool HasRecalculatedNormals(Renderer renderer)
+        {
+            var skinned = renderer as SkinnedMeshRenderer;
+            return skinned != null && RecalculatedNormalsOriginals.ContainsKey(skinned);
+        }
+
+        /// <summary>
+        /// On: the renderer gets a copy of its mesh with normals recalculated from the mesh's own (rest pose) shape.
+        /// Off: the original mesh is put back and the copy destroyed.
+        /// </summary>
+        public static bool SetRendererRecalculateNormals(GameObject gameObject, string rendererName, bool value)
+        {
+            bool didSet = false;
+            foreach (var renderer in GetRendererList(gameObject))
+            {
+                var skinned = renderer as SkinnedMeshRenderer;
+                if (skinned == null || renderer.NameFormatted() != rendererName) continue;
+                didSet = true;
+
+                Mesh original;
+                bool done = RecalculatedNormalsOriginals.TryGetValue(skinned, out original);
+                if (value && !done)
+                {
+                    if (skinned.sharedMesh == null) continue;
+                    PruneRecalculatedNormals();
+                    Mesh copy = UnityEngine.Object.Instantiate(skinned.sharedMesh);
+                    copy.name = skinned.sharedMesh.name;
+                    copy.RecalculateNormals();
+                    RecalculatedNormalsOriginals[skinned] = skinned.sharedMesh;
+                    skinned.sharedMesh = copy;
+                }
+                else if (!value && done)
+                {
+                    Mesh copy = skinned.sharedMesh;
+                    RecalculatedNormalsOriginals.Remove(skinned);
+                    if (original != null) skinned.sharedMesh = original;
+                    if (copy != null && copy != original) UnityEngine.Object.Destroy(copy);
+                }
+            }
+            return didSet;
+        }
+
+        // Entries of destroyed renderers (item deleted, outfit changed); their copies went with them.
+        internal static void PruneRecalculatedNormals()
+        {
+            List<SkinnedMeshRenderer> dead = null;
+            foreach (var kv in RecalculatedNormalsOriginals)
+                if (kv.Key == null) (dead ?? (dead = new List<SkinnedMeshRenderer>())).Add(kv.Key);
+            if (dead != null)
+                foreach (var key in dead) RecalculatedNormalsOriginals.Remove(key);
+        }
+#endif
 
         /// <summary>
         /// Set a renderer enabled or disabled
@@ -364,7 +454,11 @@ namespace MaterialEditorAPI
                 var material = materials[i];
                 if (material.HasProperty($"_{propertyName}"))
                 {
+#if HS1 // a texture with its own wrap mode (TextureContainer sampling) keeps it
+                    if (value != null && !HS1WrapLocked.Contains(value))
+#else
                     if (value != null)
+#endif
                     {
                         var tex = material.GetTexture($"_{propertyName}");
                         if (tex == null)
@@ -583,7 +677,15 @@ namespace MaterialEditorAPI
             /// <summary>
             /// Whether the renderer will receive shadows cast by other objects
             /// </summary>
-            ReceiveShadows
+            ReceiveShadows,
+            /// <summary>
+            /// Whether the renderer should recalculate the normals on itself
+            /// </summary>
+            RecalculateNormals,
+            /// <summary>
+            /// Whether the renderer updates while off-screen
+            /// </summary>
+            UpdateWhenOffscreen
         }
     }
 }

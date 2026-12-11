@@ -30,6 +30,8 @@ namespace HSMaterialEditor
                 case ItemInfo.RowItemType.Material: row = new MaterialHeaderRow(); break;
                 case ItemInfo.RowItemType.RendererEnabled:
                 case ItemInfo.RowItemType.RendererReceiveShadows:
+                case ItemInfo.RowItemType.RendererUpdateWhenOffscreen:
+                case ItemInfo.RowItemType.RendererRecalculateNormals:
                 case ItemInfo.RowItemType.KeywordProperty: row = new ToggleRow(); break;
                 case ItemInfo.RowItemType.RendererShadowCastingMode: row = new ShadowModeRow(); break;
                 case ItemInfo.RowItemType.Shader: row = new ShaderRow(); break;
@@ -340,6 +342,8 @@ namespace HSMaterialEditor
             {
                 case ItemInfo.RowItemType.RendererEnabled: return it.RendererEnabled == 1;
                 case ItemInfo.RowItemType.RendererReceiveShadows: return it.RendererReceiveShadows == 1;
+                case ItemInfo.RowItemType.RendererUpdateWhenOffscreen: return it.RendererUpdateWhenOffscreen == 1;
+                case ItemInfo.RowItemType.RendererRecalculateNormals: return it.RendererRecalculateNormals == 1;
                 default: return it.KeywordValue;
             }
         }
@@ -350,6 +354,8 @@ namespace HSMaterialEditor
             {
                 case ItemInfo.RowItemType.RendererEnabled: return it.RendererEnabledOriginal == 1;
                 case ItemInfo.RowItemType.RendererReceiveShadows: return it.RendererReceiveShadowsOriginal == 1;
+                case ItemInfo.RowItemType.RendererUpdateWhenOffscreen: return it.RendererUpdateWhenOffscreenOriginal == 1;
+                case ItemInfo.RowItemType.RendererRecalculateNormals: return it.RendererRecalculateNormalsOriginal == 1;
                 default: return it.KeywordValueOriginal;
             }
         }
@@ -366,6 +372,14 @@ namespace HSMaterialEditor
                 case ItemInfo.RowItemType.RendererReceiveShadows:
                     it.RendererReceiveShadows = v;
                     if (it.RendererReceiveShadows != it.RendererReceiveShadowsOriginal) it.RendererReceiveShadowsOnChange(v); else it.RendererReceiveShadowsOnReset();
+                    break;
+                case ItemInfo.RowItemType.RendererUpdateWhenOffscreen:
+                    it.RendererUpdateWhenOffscreen = v;
+                    if (it.RendererUpdateWhenOffscreen != it.RendererUpdateWhenOffscreenOriginal) it.RendererUpdateWhenOffscreenOnChange(v); else it.RendererUpdateWhenOffscreenOnReset();
+                    break;
+                case ItemInfo.RowItemType.RendererRecalculateNormals:
+                    it.RendererRecalculateNormals = v;
+                    if (it.RendererRecalculateNormals != it.RendererRecalculateNormalsOriginal) it.RendererRecalculateNormalsOnChange(v); else it.RendererRecalculateNormalsOnReset();
                     break;
                 default:
                     it.KeywordValue = on;
@@ -711,7 +725,7 @@ namespace HSMaterialEditor
 
     internal sealed class TextureRow : PropertyRow
     {
-        private KitButton _export, _import;
+        private KitButton _export, _import, _remove;
         private KitImageButton _thumb;
         private Text _info;
         private Texture _shown;
@@ -724,7 +738,8 @@ namespace HSMaterialEditor
                 Texture t = CurrentTexture();
                 if (t != null) KitMETexturePreview.Show(_thumb.Rect, t, LabelText, TextureInfo(t));
             });
-            KitTooltip.Attach(_thumb.gameObject, "Click for a larger preview");
+            KitTooltip.Attach(_thumb.gameObject, "Click for a larger preview\nRight-click: Colour (sRGB) or Linear for an imported texture");
+            KitContextMenu.Attach(_thumb.gameObject, BuildMenu);
 
             RectTransform infoHolder = Kit.Rect(controls, "Info");
             LayoutElement ile = Size(infoHolder, -1f, 54f);
@@ -747,6 +762,92 @@ namespace HSMaterialEditor
                 if (Item == it) { RefreshExport(); RefreshState(true); }
             }, 110f);
             KitTooltip.Attach(_import.gameObject, "Replace this texture with an image file");
+            _remove = SmallButton(controls, "Remove", ButtonStyle.Secondary, RemoveTexture, 90f);
+            KitTooltip.Attach(_remove.gameObject, "Set this slot to no texture (Reset brings the original back)");
+        }
+
+        private void RemoveTexture() { RemoveTexture(Item); }
+
+        private void RemoveTexture(ItemInfo it)
+        {
+            if (it == null || it.TextureOnRemove == null) return;
+            it.TextureOnRemove();
+            it.TextureChanged = true;
+            it.TextureExists = false;
+            if (Item == it) { RefreshExport(); RefreshState(true); Tick(); }
+        }
+
+        private KitMenu BuildMenu()
+        {
+            ItemInfo it = Item;
+            bool? linear = it != null && it.TextureLinearGet != null ? it.TextureLinearGet() : null;
+            var menu = new KitMenu();
+            if (linear == null)
+                menu.Item("Colour / Linear: import a texture first", null, null, false);
+            else
+            {
+                menu.Item((linear.Value ? "     " : "•  ") + "Colour (sRGB)", delegate { SetLinear(it, false); });
+                menu.Item((linear.Value ? "•  " : "     ") + "Linear (like RendererEditor)", delegate { SetLinear(it, true); });
+            }
+            menu.Item("Sampling (filter · aniso · wrap)…", delegate { ShowSampling(it); }, null, linear != null && it.TextureSamplingGet != null);
+            menu.Separator();
+            menu.Item("Remove texture", delegate { RemoveTexture(it); }, null, it != null && it.TextureOnRemove != null);
+            return menu;
+        }
+
+        private static readonly string[] FilterOptions = { "Default", "Point", "Bilinear", "Trilinear" };
+        private static readonly string[] WrapOptions = { "Default", "Repeat", "Clamp" };
+
+        // Like RendererEditor's image properties; saved with the texture. -1 everywhere = as before.
+        private void ShowSampling(ItemInfo it)
+        {
+            int[] cur = it != null && it.TextureSamplingGet != null ? it.TextureSamplingGet() : null;
+            if (cur == null) return;
+            int filter = cur[0], aniso = cur[1], wrap = cur[2];
+            KitModal.Show("Texture sampling", LabelText + ": how the image is filtered on screen. Default leaves it as Material Editor always did.", delegate(RectTransform body)
+            {
+                SamplingLabel(body, "Filter");
+                KitSegmented.Create(body, FilterOptions, filter + 1, delegate(int i) { filter = i - 1; });
+                KitSlider.Create(body, "Anisotropic level (0 = default)", 0f, 16f, aniso < 0 ? 0f : aniso, true, delegate(float v) { aniso = v < 0.5f ? -1 : Mathf.RoundToInt(v); });
+                SamplingLabel(body, "Wrap");
+                KitSegmented.Create(body, WrapOptions, wrap + 1, delegate(int i) { wrap = i - 1; });
+            }, new[] { "Cancel", "Apply" }, delegate(int button)
+            {
+                if (button != 1 || it.TextureSamplingSet == null) return;
+                it.TextureSamplingSet(filter, aniso, wrap);
+                if (Item == it) { _shown = null; Tick(); }
+            }, false, 420f);
+        }
+
+        private static void SamplingLabel(RectTransform parent, string text)
+        {
+            KitText label = KitText.Create(parent, text, TextRole.Dim, false);
+            label.Text.alignment = TextAnchor.MiddleLeft;
+            Kit.Layout(label.gameObject, -1f, 20f);
+        }
+
+        private string SamplingSuffix()
+        {
+            int[] s = Item != null && Item.TextureSamplingGet != null ? Item.TextureSamplingGet() : null;
+            if (s == null) return "";
+            string r = "";
+            if (s[0] >= 0) r += " · " + FilterOptions[s[0] + 1].ToLower();
+            if (s[1] >= 0) r += " · aniso " + s[1];
+            if (s[2] >= 0) r += " · " + WrapOptions[s[2] + 1].ToLower();
+            return r;
+        }
+
+        private void SetLinear(ItemInfo it, bool linear)
+        {
+            if (it == null || it.TextureLinearSet == null) return;
+            it.TextureLinearSet(linear);
+            if (Item == it) { _shown = null; Tick(); }
+        }
+
+        private string LinearSuffix()
+        {
+            bool? linear = Item != null && Item.TextureLinearGet != null ? Item.TextureLinearGet() : null;
+            return linear == true ? " · linear" : "";
         }
 
         private void RefreshExport()
@@ -780,7 +881,7 @@ namespace HSMaterialEditor
             // A cubemap can't be drawn by a RawImage; show its info only.
             if (t == null || t is Cubemap) { _thumb.SetNone(); _shownNone = true; }
             else { _thumb.SetImage(t, false); _shownNone = false; }
-            _info.text = TextureInfo(t);
+            _info.text = TextureInfo(t) + (t != null ? LinearSuffix() + SamplingSuffix() : "");
             _info.color = t == null ? Kit.Alpha(Theme.TextDim, 0.7f) : Theme.TextDim;
         }
 

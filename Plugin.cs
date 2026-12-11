@@ -13,13 +13,14 @@ namespace HSMaterialEditor
     public class Plugin : IEnhancedPlugin
     {
         public string Name { get { return "HSMaterialEditor"; } }
-        public string Version { get { return "0.2.0"; } }
+        public string Version { get { return "0.3.0"; } }
         public string[] Filter { get { return new[] { "StudioNEO_64", "StudioNEO_32" }; } }
 
         private MEStudio _studio;
 
         public void OnApplicationStart()
         {
+            KitUIBridge.GuardCheck();
             try
             {
                 // Same components BepInEx would create: the core plugin, then the Studio UI.
@@ -58,6 +59,8 @@ namespace HSMaterialEditor
         {
             try { HS1ShaderPacks.Tick(); }
             catch (Exception ex) { Log.Write("OnUpdate: " + ex); }
+            try { HS1AnimatedTextures.Tick(); }
+            catch (Exception ex) { Log.Write("OnUpdate animated textures: " + ex); }
         }
     }
 }
