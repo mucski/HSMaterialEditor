@@ -148,7 +148,7 @@ making packs are included; see `README_ShaderPacks.md` for installing, making pa
   Colour/Linear switch and per-texture filter, anisotropic level and wrap mode (thumbnail right-click menu). Update
   When Off-Screen and Recalculate Normals for skinned renderers. The import dialog opens in the last used folder.
   Fixes from the original Material Editor: keyword paste, broken texture entries, and OBJ export with the baked
-  mesh and world position options. Fixed the Receive Shadows reset value. Needs HSUIKit 1.8.1 (included).
+  mesh and world position options. Fixed the Receive Shadows reset value. Needs HSUIKit 1.7.1 or newer (1.8.1 included).
 - **0.2.0** - New Material Editor window (folding renderer and material groups, texture thumbnails, scrubbable
   numbers). Shader packs: add new shaders from `UserData\MaterialEditor\ShaderPacks\`, with an example pack and a
   Unity 5.3.5 export tool for making packs. One "Shader not found" message when a scene uses a shader that isn't

@@ -26,7 +26,7 @@ namespace HSMaterialEditor
             bool wanted = true;
             try { wanted = IllusionPlugin.ModPrefs.GetBool("HSMaterialEditor", "UseKitUI", true, true); }
             catch (Exception) { }
-            if (wanted) _kitVersionOk = KitGuard.Check("HSMaterialEditor", "1.8.1");
+            if (wanted) _kitVersionOk = KitGuard.Check("HSMaterialEditor", "1.7.1");
         }
 
         public static bool Active
