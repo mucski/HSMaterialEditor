@@ -110,6 +110,28 @@ Skinned renderers (characters, clothes, hair, posable items) have two more switc
 
 Both are saved with the scene; older versions of this plugin ignore them.
 
+### Shader properties that aren't listed
+
+Material Editor shows the properties listed for each shader. A shader without a list of its own (most mod shaders)
+is checked against about 170 known property names (the ones RendererEditor knows, such as `_Anisotropy`,
+`_AnisoAngle` or `_GlossAniso`, plus every name from the game's shaders); the ones it really has are shown. Some mod
+shaders have a built-in entry, such as Pupalup's HSStandard (Four Colors). Extra properties are shown after the
+listed ones, and edits to them are saved in scenes like any other edit.
+
+To add more names, edit `UserData\MaterialEditor\extra_properties.xml` (created on first start, with examples) and
+restart the game. A property directly inside `<Properties>` is checked on every material (game shaders included);
+one inside a `<Shader Name="...">` entry only on materials using that shader. Keywords can't be detected, so they
+need a shader entry. Lines that can't be read are skipped and reported in the log.
+
+```xml
+<Properties>
+  <Property Name="_MyGlossStrength" Type="Float" Range="0,2" />
+  <Shader Name="HSStandard">
+    <Property Name="_MY_KEYWORD" Type="Keyword" />
+  </Shader>
+</Properties>
+```
+
 ### Timeline
 
 Click the name of a property in the Material Editor window (it turns cyan) to select it, then add the matching "Material Editor" interpolable in Timeline.
@@ -143,6 +165,10 @@ making packs are included; see `README_ShaderPacks.md` for installing, making pa
 
 ## Changes
 
+- **0.4.0** - Mod shaders without an entry of their own show every known property they have (RendererEditor's
+  names, such as the anisotropy ones, plus the game shaders' names). More names can be added in
+  `UserData\MaterialEditor\extra_properties.xml`. Built-in entry for Pupalup's HSStandard (Four Colors) shader:
+  extra colour slots, colour mask, extra detail layers and the anisotropy settings (ANISO_ON switches it on).
 - **0.3.0** - Imported textures can be saved embedded (as before), in a linked folder, or shared once per scene
   (smaller scenes when the same image is used many times). Animated GIF and APNG textures. Remove a texture,
   Colour/Linear switch and per-texture filter, anisotropic level and wrap mode (thumbnail right-click menu). Update

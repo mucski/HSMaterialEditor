@@ -401,7 +401,11 @@ namespace MaterialEditorAPI
                 };
                 items.Add(shaderRenderQueueItem);
 
+#if HS1 // HS1: plus the known properties this shader has but its entry doesn't list (HS1ExtraProperties)
+                foreach (var property in HSMaterialEditor.HS1ExtraProperties.RowsFor(mat, shaderName, XMLShaderProperties[XMLShaderProperties.ContainsKey(shaderName) ? shaderName : "default"]))
+#else
                 foreach (var property in XMLShaderProperties[XMLShaderProperties.ContainsKey(shaderName) ? shaderName : "default"].OrderBy(x => x.Value.Type).ThenBy(x => x.Key))
+#endif
                 {
                     string propertyName = property.Key;
                     if (Instance.CheckBlacklist(materialName, propertyName)) continue;

@@ -47,6 +47,7 @@ namespace KK_Plugins.MaterialEditor
 
             LoadHS1ShaderXML();
             HSMaterialEditor.HS1ShaderPacks.LoadAll();
+            HSMaterialEditor.HS1ExtraProperties.Load();
         }
 
         // Port of upstream Core's LoadXML(XmlElement) minus the per-game shader AssetBundles:

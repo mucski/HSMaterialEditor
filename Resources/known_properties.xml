@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Known shader property names (RendererEditor's list). Shown on any material whose shader has them. -->
+<Properties>
+  <Property Name="Color" Type="Color" />
+  <Property Name="Color_2" Type="Color" />
+  <Property Name="Color_3" Type="Color" />
+  <Property Name="Color_4" Type="Color" />
+  <Property Name="BaseColor" Type="Color" />
+  <Property Name="DiffuseColor" Type="Color" />
+  <Property Name="GlassColor" Type="Color" />
+  <Property Name="SpecColor" Type="Color" />
+  <Property Name="SpecColor_2" Type="Color" />
+  <Property Name="SpecColor_3" Type="Color" />
+  <Property Name="SpecColor_4" Type="Color" />
+  <Property Name="EmissionColor" Type="Color" />
+  <Property Name="ReflectionColor" Type="Color" />
+  <Property Name="SpecularColor" Type="Color" />
+  <Property Name="TintColor" Type="Color" />
+  <Property Name="EmisColor" Type="Color" />
+  <Property Name="FuzzColor" Type="Color" />
+  <Property Name="TransColor" Type="Color" />
+  <Property Name="HighlightTint0" Type="Color" />
+  <Property Name="HighlightTint1" Type="Color" />
+  <Property Name="RimColor" Type="Color" />
+  <Property Name="MainTex" Type="Texture" />
+  <Property Name="Albedo2" Type="Texture" />
+  <Property Name="SpecGlossMap" Type="Texture" />
+  <Property Name="SpecGlossMap2" Type="Texture" />
+  <Property Name="Tangent" Type="Texture" />
+  <Property Name="BumpMap" Type="Texture" />
+  <Property Name="BumpMap2" Type="Texture" />
+  <Property Name="OcclusionMap" Type="Texture" />
+  <Property Name="SecondaryOcclusionMap" Type="Texture" />
+  <Property Name="BlendNormalMap" Type="Texture" />
+  <Property Name="DetailNormal" Type="Texture" />
+  <Property Name="DetailNormalMap" Type="Texture" />
+  <Property Name="DetailNormalMap_2" Type="Texture" />
+  <Property Name="DetailNormalMap_3" Type="Texture" />
+  <Property Name="DetailNormalMap_4" Type="Texture" />
+  <Property Name="DetailMask" Type="Texture" />
+  <Property Name="Thickness" Type="Texture" />
+  <Property Name="Colormask" Type="Texture" />
+  <Property Name="EffectMap" Type="Texture" />
+  <Property Name="OverTex" Type="Texture" />
+  <Property Name="MetallicGlossMap" Type="Texture" />
+  <Property Name="ParallaxMap" Type="Texture" />
+  <Property Name="Transmission" Type="Texture" />
+  <Property Name="EmissionMap" Type="Texture" />
+  <Property Name="DetailAlbedoMap" Type="Texture" />
+  <Property Name="DetailAlbedoMap_2" Type="Texture" />
+  <Property Name="DetailAlbedoMap_3" Type="Texture" />
+  <Property Name="DetailAlbedoMap_4" Type="Texture" />
+  <Property Name="ReflectionTex" Type="Texture" />
+  <Property Name="ShoreTex" Type="Texture" />
+  <Property Name="DiffuseMapSpecA" Type="Texture" />
+  <Property Name="NormalMap" Type="Texture" />
+  <Property Name="Illum" Type="Texture" />
+  <Property Name="DecalTex" Type="Texture" />
+  <Property Name="NoiseTex" Type="Texture" />
+  <Property Name="FuzzTex" Type="Texture" />
+  <Property Name="ShadowTex" Type="Texture" />
+  <Property Name="FalloffTex" Type="Texture" />
+  <Property Name="SplatMap" Type="Texture" />
+  <Property Name="Overlay" Type="Texture" />
+  <Property Name="RefractTex" Type="Texture" />
+  <Property Name="DispTex" Type="Texture" />
+  <Property Name="NoiseMap" Type="Texture" />
+  <Property Name="ShiftMap" Type="Texture" />
+  <Property Name="Metallic" Type="Float" Range="0,1" />
+  <Property Name="Smoothness" Type="Float" Range="0,1" />
+  <Property Name="OcclusionStrength" Type="Float" Range="0,1" />
+  <Property Name="BlendNormalMapScale" Type="Float" Range="0,1" />
+  <Property Name="DetailNormalMapScale" Type="Float" Range="0,1" />
+  <Property Name="DetailNormalMapScale_2" Type="Float" Range="0,1" />
+  <Property Name="DetailNormalMapScale_3" Type="Float" Range="0,1" />
+  <Property Name="DetailNormalMapScale_4" Type="Float" Range="0,1" />
+  <Property Name="Cutoff" Type="Float" Range="0,1" />
+  <Property Name="Occlusion" Type="Float" Range="0,1" />
+  <Property Name="Refraction" Type="Float" Range="0,9" />
+  <Property Name="EffectContrast" Type="Float" Range="0,9" />
+  <Property Name="Effect2Power" Type="Float" Range="0,9" />
+  <Property Name="ColorReverse" Type="Float" Range="0,1" />
+  <Property Name="SpecReverse" Type="Float" Range="0,1" />
+  <Property Name="SmoothTuning" Type="Float" Range="0,1" />
+  <Property Name="LacquerReflection" Type="Float" Range="0,1" />
+  <Property Name="LacquerSmoothness" Type="Float" Range="0,1" />
+  <Property Name="Glossiness" Type="Float" Range="0,1" />
+  <Property Name="Gloss" Type="Float" Range="0,1" />
+  <Property Name="GlossAniso" Type="Float" Range="0,1" />
+  <Property Name="Anisotropy" Type="Float" Range="0,1" />
+  <Property Name="AnisotropyRGContrast" Type="Float" Range="0,1" />
+  <Property Name="DetailIntensity" Type="Float" Range="0,1" />
+  <Property Name="FuzzRange" Type="Float" Range="1,5" />
+  <Property Name="FuzzBias" Type="Float" Range="0,1" />
+  <Property Name="WrapDiffuse" Type="Float" Range="0,1" />
+  <Property Name="BumpScale" Type="Float" Range="0,1" />
+  <Property Name="Parallax" Type="Float" Range="0,0.08" />
+  <Property Name="FresnelScale" Type="Float" Range="0.15,4" />
+  <Property Name="GerstnerIntensity" Type="Float" />
+  <Property Name="Shininess" Type="Float" Range="2,500" />
+  <Property Name="InvFade" Type="Float" Range="0.01,3" />
+  <Property Name="SpecularIntensity" Type="Float" Range="0,1" />
+  <Property Name="NormalIntensity" Type="Float" Range="0,1" />
+  <Property Name="NormalStrength" Type="Float" Range="0,1" />
+  <Property Name="NormalStrength2" Type="Float" Range="0,1" />
+  <Property Name="ThicknessAttenuation" Type="Float" Range="0,1" />
+  <Property Name="TranslucencyDistortion" Type="Float" Range="0,1" />
+  <Property Name="TranslucencyPower" Type="Float" Range="1,20" />
+  <Property Name="TranslucencyScale" Type="Float" Range="0,20" />
+  <Property Name="TranslucencyAmbient" Type="Float" Range="0,1" />
+  <Property Name="TransmissionScale" Type="Float" Range="0,0.08" />
+  <Property Name="AmbientOcclusionScale" Type="Float" Range="0,1" />
+  <Property Name="Transparency" Type="Float" Range="0,1" />
+  <Property Name="ReflectionEdges" Type="Float" Range="0,1" />
+  <Property Name="ReflectionIntensity" Type="Float" Range="0,1" />
+  <Property Name="BlurReflection" Type="Float" Range="0,1" />
+  <Property Name="HeatTime" Type="Float" Range="0,1.5" />
+  <Property Name="HeatForce" Type="Float" Range="0,0.1" />
+  <Property Name="BlockerValue" Type="Float" Range="0,20" />
+  <Property Name="ReflectionStrength" Type="Float" Range="0,2" />
+  <Property Name="EnvironmentLight" Type="Float" Range="0,2" />
+  <Property Name="Emission" Type="Float" Range="0,2" />
+  <Property Name="Shrink" Type="Float" Range="0,1" />
+  <Property Name="LiquidHeight" Type="Float" Range="-1,1" />
+  <Property Name="RefractionStrength" Type="Float" Range="-1,1" />
+  <Property Name="RimWeight" Type="Float" Range="0,1" />
+  <Property Name="RimBias" Type="Float" Range="0,1" />
+  <Property Name="RimPower" Type="Float" Range="0,20" />
+  <Property Name="Metal" Type="Float" Range="0,1" />
+  <Property Name="Roughness" Type="Float" Range="0,1" />
+  <Property Name="SssBias" Type="Float" Range="0,1" />
+  <Property Name="SssScale" Type="Float" Range="0,1" />
+  <Property Name="SssAoSaturation" Type="Float" Range="0,1" />
+  <Property Name="SssBumpBlur" Type="Float" Range="0,1" />
+  <Property Name="TransScale" Type="Float" Range="0,1" />
+  <Property Name="TransPower" Type="Float" Range="1,20" />
+  <Property Name="TransDistortion" Type="Float" Range="0,1" />
+  <Property Name="Displacement" Type="Float" Range="0,30" />
+  <Property Name="Phong" Type="Float" Range="0,1" />
+  <Property Name="EdgeLength" Type="Float" Range="2,50" />
+  <Property Name="AnisoAngle" Type="Float" Range="0,180" />
+  <Property Name="HighlightWidth0" Type="Float" Range="0,1" />
+  <Property Name="HighlightShift0" Type="Float" Range="-180,180" />
+  <Property Name="HighlightWidth1" Type="Float" Range="0,1" />
+  <Property Name="HighlightShift1" Type="Float" Range="-180,180" />
+  <Property Name="PupilSize" Type="Float" Range="0,1" />
+  <Property Name="VertexWrapOffset" Type="Float" Range="0,1" />
+  <Property Name="DistortWeight" Type="Float" Range="0,1" />
+  <Property Name="DistortGeoWeight" Type="Float" Range="0,1" />
+  <Property Name="DistortIntensity" Type="Float" Range="0,128" />
+  <Property Name="HairEffect" Type="Float" Range="0,1" />
+  <Property Name="GlossUseAlpha" Type="Float" Range="0,1" />
+  <Property Name="TuningColor21or3" Type="Float" Range="0,1" />
+  <Property Name="TuningSpec21or3" Type="Float" Range="0,1" />
+  <Property Name="TuningSmooth21or3" Type="Float" Range="0,1" />
+  <Property Name="NspecR" Type="Float" Range="0,1" />
+  <Property Name="NColorR" Type="Float" Range="0,1" />
+  <Property Name="DetailMask2" Type="Float" Range="0,1" />
+  <Property Name="skin_effect" Type="Float" Range="0,1" />
+  <Property Name="rimlight" Type="Float" Range="0,1" />
+  <Property Name="ZWrite" Type="Float" Range="0,1" />
+  <Property Name="UseAlbedo2" Type="Float" Range="0,1" />
+  <Property Name="UseOCCLUSION" Type="Float" Range="0,1" />
+  <Property Name="UseOCCLUSION2" Type="Float" Range="0,1" />
+  <Property Name="UseSpecular" Type="Float" Range="0,1" />
+  <Property Name="UseNormal" Type="Float" Range="0,1" />
+  <Property Name="UseDetail" Type="Float" Range="0,1" />
+  <Property Name="UseFuzz" Type="Float" Range="0,1" />
+  <Property Name="LacquerOcc" Type="Float" Range="0,1" />
+  <Property Name="Refraction" Type="Float" Range="0,1" />
+  <Property Name="UVSec" Type="Float" Range="0,1" />
+  <Property Name="Albedo2UVChannel" Type="Float" Range="0,1" />
+  <Property Name="Mode" Type="Float" Range="0,3" />
+  <Property Name="SrcBlend" Type="Float" Range="0,10" />
+  <Property Name="DstBlend" Type="Float" Range="0,10" />
+  <!-- Pupalup's four-colour HSStandard. ANISO_ON switches anisotropy on (in Unity it's the "Use Anisotropy" toggle). -->
+  <Shader Name="HSStandard (Four Colors)">
+    <Property Name="Color_2" Type="Color" />
+    <Property Name="Color_3" Type="Color" />
+    <Property Name="Color_4" Type="Color" />
+    <Property Name="SpecColor_2" Type="Color" />
+    <Property Name="SpecColor_3" Type="Color" />
+    <Property Name="SpecColor_4" Type="Color" />
+    <Property Name="ColorMask" Type="Texture" />
+    <Property Name="DetailAlbedoMap_3" Type="Texture" />
+    <Property Name="DetailNormalMap_3" Type="Texture" />
+    <Property Name="DetailNormalMapScale_3" Type="Float" Range="0,2" />
+    <Property Name="DetailAlbedoMap_4" Type="Texture" />
+    <Property Name="DetailNormalMap_4" Type="Texture" />
+    <Property Name="DetailNormalMapScale_4" Type="Float" Range="0,2" />
+    <Property Name="ANISO_ON" Type="Keyword" />
+    <Property Name="AnisoStrength" Type="Float" Range="0,2" />
+    <Property Name="AnisoShift" Type="Float" Range="-1,1" />
+    <Property Name="AnisoSharpness" Type="Float" Range="0.1,32" />
+    <Property Name="AnisoFlowStrength" Type="Float" Range="0,1" />
+    <Property Name="AnisoFlowSmoothing" Type="Float" Range="0,2" />
+    <Property Name="AnisoMask" Type="Texture" />
+    <Property Name="FlowStrength" Type="Float" Range="0,1" />
+    <Property Name="TangentMap" Type="Texture" />
+    <Property Name="RotateAniso" Type="Float" Range="-180,180" />
+  </Shader>
+</Properties>

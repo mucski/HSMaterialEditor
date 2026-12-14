@@ -13,7 +13,7 @@ namespace HSMaterialEditor
     public class Plugin : IEnhancedPlugin
     {
         public string Name { get { return "HSMaterialEditor"; } }
-        public string Version { get { return "0.3.0"; } }
+        public string Version { get { return "0.4.0"; } }
         public string[] Filter { get { return new[] { "StudioNEO_64", "StudioNEO_32" }; } }
 
         private MEStudio _studio;

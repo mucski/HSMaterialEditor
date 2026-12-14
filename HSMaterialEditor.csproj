@@ -78,6 +78,9 @@
 
   <ItemGroup>
     <!-- Names match what upstream code asks GetManifestResourceStream for. -->
+    <EmbeddedResource Include="Resources\known_properties.xml">
+      <LogicalName>HSMaterialEditor.Resources.known_properties.xml</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\hs1_shaders.xml">
       <LogicalName>HSMaterialEditor.Resources.hs1_shaders.xml</LogicalName>
     </EmbeddedResource>
